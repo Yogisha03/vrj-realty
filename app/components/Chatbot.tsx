@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { MessageSquare, X, Send, Loader2, Check, Star, Home, User, Phone, Mail, Calendar, Bot, Zap, ImageIcon, MapPin } from 'lucide-react'
 import { cn } from '@/app/lib/utils'
-import { generateWhatsAppLink } from '@/app/lib/whatsapp'
+import { generateWhatsAppLink } from '@/lib/whatsapp'
 
 interface Message {
   id: string
