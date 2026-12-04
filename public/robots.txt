@@ -1,0 +1,19 @@
+# VRJ Realty - Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://vrjrealty.com/sitemap.xml
+
+# Disallow private/admin areas
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /*.json$
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 10
+
+# Host
+Host: https://vrjrealty.com
