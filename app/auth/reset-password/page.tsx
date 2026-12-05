@@ -1,14 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { createSupabaseClient } from '@/lib/supabase'
+import { createSupabaseClient } from '@/app/lib/supabase/client'
 import { Lock, Loader2, Check, AlertCircle, Eye, EyeOff } from 'lucide-react'
 import { Tagline } from '@/app/components/Tagline'
-import { cn } from '@/lib/utils'
+import { cn } from '@/app/lib/utils'
 
-export default function ResetPasswordPage() {
+function ResetPasswordContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [password, setPassword] = useState('')
@@ -93,11 +93,11 @@ export default function ResetPasswordPage() {
     <div className="min-h-screen bg-background">
       <div className="relative bg-gradient-to-b from-primary/5 via-white to-transparent dark:from-primary/10 dark:via-gray-900 dark:to-transparent">
         <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-          <Link href="/" className="flex items-center gap-2 mb-8" aria-label="VRJ Realty Home">
+          <Link href="/" className="flex items-center gap-2 mb-8" aria-label="VRJ Developers and Interiors Home">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
               <svg className="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2.193a1 1 0 00.923-.385L15 9a1 1 0 00-1-1H7a1 1 0 01-1-1V5"/></svg>
             </div>
-            <span className="font-bold text-2xl text-foreground">VRJ Realty</span>
+            <span className="font-bold text-2xl text-foreground">VRJ Developers and Interiors</span>
           </Link>
 
           <Tagline variant="minimal" className="py-0 mb-8" />
@@ -201,5 +201,24 @@ export default function ResetPasswordPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          <div className="bg-background rounded-2xl border border-border shadow-xl p-6 sm:p-8">
+            <div className="text-center">
+              <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+              <p className="text-muted-foreground">Loading...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    }>
+      <ResetPasswordContent />
+    </Suspense>
   )
 }

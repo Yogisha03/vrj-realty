@@ -5,7 +5,7 @@ import { PropertyCard } from '@/app/components/PropertyCard'
 import { SearchFilter } from '@/app/components/SearchFilter'
 import { Tagline } from '@/app/components/Tagline'
 import { Filter, Grid, List, Loader2, MapPin, Building, Home, DollarSign, Bed, Bath, Square, X } from 'lucide-react'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
 import Link from 'next/link'
 import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 
@@ -404,7 +404,7 @@ export default function PropertiesPage() {
                 <p className="text-white/80 text-sm mb-4">Talk to our property experts for personalized recommendations.</p>
                 <a href="/contact" className="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
                   Contact Us
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></path></svg>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                 </a>
               </div>
             </div>

@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { PropertyCard } from '@/app/components/PropertyCard'
+import PropertyCard from '@/app/components/PropertyCard'
 import { Tagline } from '@/app/components/Tagline'
 import { Heart, Trash2, Filter, X, Bell, Share2, ArrowRight, Check, Star, Clock } from 'lucide-react'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
 
 const mockFavorites = [
   {
@@ -258,10 +258,10 @@ export default function FavoritesPage() {
             </select>
             <div className="flex border border-border rounded-lg overflow-hidden">
               <button onClick={() => setViewMode('grid')} className={cn('p-2.5 transition-colors', viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted')}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></path></svg>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
               </button>
               <button onClick={() => setViewMode('list')} className={cn('p-2.5 transition-colors', viewMode === 'list' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted')}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></path></svg>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
               </button>
             </div>
           </div>
@@ -293,11 +293,26 @@ export default function FavoritesPage() {
                     <Share2 className="w-5 h-5" />
                   </button>
                 </div>
-                <PropertyCard 
-                  property={property} 
-                  variant="default" 
-                  isFavorite={true}
-                  onFavoriteToggle={toggleFavorite}
+                <PropertyCard
+                  key={property._id}
+                  id={property._id}
+                  title={property.title}
+                  location={`${property.location.address}, ${property.location.city}`}
+                  price={property.price}
+                  bedrooms={property.features.bedrooms}
+                  bathrooms={property.features.bathrooms}
+                  area={property.features.area}
+                  propertyType={property.propertyType}
+                  images={property.images.map(img => img.asset._ref)}
+                  agent={{
+                    name: property.agent.name,
+                    photo: property.agent.photo.asset._ref,
+                    phone: '+91 98765 43210',
+                    email: 'agent@vrjrealty.com'
+                  }}
+                  listedDate={property.publishedAt}
+                  featured={property.featured}
+                  variant="default"
                 />
               </div>
             ))}
@@ -320,7 +335,27 @@ export default function FavoritesPage() {
                   />
                   {selectedIds.includes(property._id) ? <Check className="w-5 h-5" /> : <Heart className="w-5 h-5 fill-current" />}
                 </label>
-                <PropertyCard property={property} variant="compact" isFavorite={true} onFavoriteToggle={toggleFavorite} />
+                <PropertyCard
+                  key={property._id}
+                  id={property._id}
+                  title={property.title}
+                  location={`${property.location.address}, ${property.location.city}`}
+                  price={property.price}
+                  bedrooms={property.features.bedrooms}
+                  bathrooms={property.features.bathrooms}
+                  area={property.features.area}
+                  propertyType={property.propertyType}
+                  images={property.images.map(img => img.asset._ref)}
+                  agent={{
+                    name: property.agent.name,
+                    photo: property.agent.photo.asset._ref,
+                    phone: '+91 98765 43210',
+                    email: 'agent@vrjrealty.com'
+                  }}
+                  listedDate={property.publishedAt}
+                  featured={property.featured}
+                  variant="compact"
+                />
                 <div className="flex items-center gap-2 ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
                   <button onClick={() => handleShare(property)} className="p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground">
                     <Share2 className="w-4 h-4" />
@@ -372,3 +407,4 @@ export default function FavoritesPage() {
     </div>
   )
 }
+

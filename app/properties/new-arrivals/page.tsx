@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { PropertyCard } from '@/app/components/PropertyCard'
+import PropertyCard from '@/app/components/PropertyCard'
 import { Tagline } from '@/app/components/Tagline'
 import { Sparkles, Calendar, Star, ArrowRight, Filter, X } from 'lucide-react'
-import { cn, formatPrice } from '@/lib/utils'
+import { cn, formatPrice } from '@/app/lib/utils'
 
 const mockNewArrivals = [
   {
@@ -152,7 +152,7 @@ const mockNewArrivals = [
     priceType: 'rent' as const,
     propertyType: 'commercial' as const,
     location: { city: 'Bengaluru', state: 'Karnataka', address: 'Phoenix Marketcity, Whitefield' },
-    features: { bedrooms: 0, bathrooms: 2, area: 1200, parking: 'Shared', furnished: false },
+    features: { bedrooms: 0, bathrooms: 2, area: 1200, parking: 0, furnished: false },
     images: [{ _type: 'image', asset: { _ref: 'image-new-9' } }],
     status: 'available' as const,
     featured: false,
@@ -289,10 +289,10 @@ export default function NewArrivalsPage() {
             </select>
             <div className="flex border border-border rounded-lg overflow-hidden">
               <button onClick={() => setViewMode('grid')} className={cn('p-2.5 transition-colors', viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted')}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></path></svg>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
               </button>
               <button onClick={() => setViewMode('list')} className={cn('p-2.5 transition-colors', viewMode === 'list' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted')}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></path></svg>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
               </button>
             </div>
           </div>
@@ -301,13 +301,53 @@ export default function NewArrivalsPage() {
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {sortedProperties.map((property) => (
-              <PropertyCard key={property._id} property={property} variant="default" />
+              <PropertyCard
+                key={property._id}
+                id={property._id}
+                title={property.title}
+                location={`${property.location.address}, ${property.location.city}`}
+                price={property.price}
+                bedrooms={property.features.bedrooms}
+                bathrooms={property.features.bathrooms}
+                area={property.features.area}
+                propertyType={property.propertyType}
+                images={property.images.map(img => img.asset._ref)}
+                agent={{
+                  name: property.agent.name,
+                  photo: property.agent.photo.asset._ref,
+                  phone: '+91 98765 43210',
+                  email: 'agent@vrjrealty.com'
+                }}
+                listedDate={property.publishedAt}
+                featured={property.featured}
+                variant="default"
+              />
             ))}
           </div>
         ) : (
           <div className="space-y-4">
             {sortedProperties.map((property) => (
-              <PropertyCard key={property._id} property={property} variant="compact" />
+              <PropertyCard
+                key={property._id}
+                id={property._id}
+                title={property.title}
+                location={`${property.location.address}, ${property.location.city}`}
+                price={property.price}
+                bedrooms={property.features.bedrooms}
+                bathrooms={property.features.bathrooms}
+                area={property.features.area}
+                propertyType={property.propertyType}
+                images={property.images.map(img => img.asset._ref)}
+                agent={{
+                  name: property.agent.name,
+                  photo: property.agent.photo.asset._ref,
+                  phone: '+91 98765 43210',
+                  email: 'agent@vrjrealty.com'
+                }}
+                listedDate={property.publishedAt}
+                featured={property.featured}
+                variant="compact"
+              />
             ))}
           </div>
         )}
@@ -353,3 +393,4 @@ export default function NewArrivalsPage() {
 }
 
 const filteredProperties = mockNewArrivals
+

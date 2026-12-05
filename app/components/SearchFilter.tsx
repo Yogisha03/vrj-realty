@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { Search, Filter, X, SlidersHorizontal, ChevronDown, MapPin, Home, Building, DollarSign, Bed, Bath, Square, Tag } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
+import { cn } from '@/app/lib/utils'
+import { getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
 
 interface SearchFilterProps {
   categories: { _id: string; name: string; slug: { current: string } }[]
@@ -372,10 +372,10 @@ export function SearchFilter({ categories, onSearch, initialFilters = {} }: Sear
               {filters.amenities.length > 0 && (
                 <span className="inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded-full text-xs">
                   Amenities: {filters.amenities.length} selected
-                  <button
-                    onClick={() => handleChange('amenities', [})}
-                    className="ml-1 hover:text-primary/70"
-                  >
+                    <button
+                      onClick={() => handleChange('amenities', [])}
+                      className="ml-1 hover:text-primary/70"
+                    >
                     <X className="w-3 h-3" />
                   </button>
                 </span>
@@ -393,3 +393,4 @@ export function SearchFilter({ categories, onSearch, initialFilters = {} }: Sear
     </div>
   )
 }
+

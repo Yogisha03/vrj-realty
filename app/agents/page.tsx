@@ -4,12 +4,12 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { 
-  Star, MapPin, Phone, Mail, Linkedin, Instagram, 
+  Star, MapPin, Phone, Mail, 
   Award, Building, Home, Users, Check, ArrowRight,
   Filter, X, Search
 } from 'lucide-react'
-import { cn, formatPrice } from '@/lib/utils'
-import { urlFor } from '@/lib/sanity'
+import { cn, formatPrice } from '@/app/lib/utils'
+import { urlFor } from '@/app/lib/sanity'
 import { Tagline } from '@/app/components/Tagline'
 
 const mockAgents = [
@@ -20,7 +20,7 @@ const mockAgents = [
     title: 'Senior Real Estate Agent',
     bio: 'With over 12 years of experience in Bengaluru luxury real estate, Rajesh has helped 200+ families find their dream homes. Specializes in premium villas, high-end apartments, and investment properties across Whitefield, Koramangala, and Indiranagar.',
     photo: { _type: 'image', asset: { _ref: 'agent-1' } },
-    contact: { phone: '+91 98765 43210', email: 'rajesh@vrjrealty.com', whatsapp: '+91 98765 43210', officeAddress: 'VRJ Realty, Whitefield, Bengaluru' },
+    contact: { phone: '+91 98765 43210', email: 'rajesh@vrjrealty.com', whatsapp: '+91 98765 43210', officeAddress: 'VRJ Developers and Interiors, Whitefield, Bengaluru' },
     socialLinks: { linkedin: '#', instagram: '#', facebook: '#' },
     licenseNumber: 'REA/KAR/2012/001',
     languages: ['English', 'Hindi', 'Kannada', 'Telugu'],
@@ -40,7 +40,7 @@ const mockAgents = [
     title: 'Property Consultant',
     bio: 'Priya brings 8 years of expertise in residential real estate with a focus on first-time homebuyers and young professionals. Her deep knowledge of Bengaluru neighborhoods helps clients find the perfect balance of lifestyle and investment value.',
     photo: { _type: 'image', asset: { _ref: 'agent-2' } },
-    contact: { phone: '+91 98765 43211', email: 'priya@vrjrealty.com', whatsapp: '+91 98765 43211', officeAddress: 'VRJ Realty, Koramangala, Bengaluru' },
+    contact: { phone: '+91 98765 43211', email: 'priya@vrjrealty.com', whatsapp: '+91 98765 43211', officeAddress: 'VRJ Developers and Interiors, Koramangala, Bengaluru' },
     socialLinks: { linkedin: '#', instagram: '#' },
     licenseNumber: 'REA/KAR/2016/045',
     languages: ['English', 'Hindi', 'Kannada', 'Tamil'],
@@ -60,7 +60,7 @@ const mockAgents = [
     title: 'Commercial Specialist',
     bio: 'Amit is our go-to expert for commercial real estate with 10 years of experience in office spaces, retail properties, and industrial land. He has facilitated deals worth 500+ crores and works closely with corporates and investors.',
     photo: { _type: 'image', asset: { _ref: 'agent-3' } },
-    contact: { phone: '+91 98765 43212', email: 'amit@vrjrealty.com', whatsapp: '+91 98765 43212', officeAddress: 'VRJ Realty, MG Road, Bengaluru' },
+    contact: { phone: '+91 98765 43212', email: 'amit@vrjrealty.com', whatsapp: '+91 98765 43212', officeAddress: 'VRJ Developers and Interiors, MG Road, Bengaluru' },
     socialLinks: { linkedin: '#', twitter: '#' },
     licenseNumber: 'REA/KAR/2014/078',
     languages: ['English', 'Hindi', 'Kannada', 'Gujarati'],
@@ -80,7 +80,7 @@ const mockAgents = [
     title: 'Residential Expert',
     bio: 'Sunita has 7 years of experience helping families find their perfect home in Bengaluru. Her warm approach and attention to detail make the home buying journey smooth and enjoyable. Specializes in East and South Bangalore.',
     photo: { _type: 'image', asset: { _ref: 'agent-4' } },
-    contact: { phone: '+91 98765 43213', email: 'sunita@vrjrealty.com', whatsapp: '+91 98765 43213', officeAddress: 'VRJ Realty, Indiranagar, Bengaluru' },
+    contact: { phone: '+91 98765 43213', email: 'sunita@vrjrealty.com', whatsapp: '+91 98765 43213', officeAddress: 'VRJ Developers and Interiors, Indiranagar, Bengaluru' },
     socialLinks: { linkedin: '#', instagram: '#', facebook: '#' },
     licenseNumber: 'REA/KAR/2017/123',
     languages: ['English', 'Hindi', 'Kannada', 'Telugu', 'Tamil'],
@@ -100,7 +100,7 @@ const mockAgents = [
     title: 'Land & Plot Specialist',
     bio: 'Kiran specializes in land acquisitions, plotted developments, and investment plots across Bengaluru and Chikkamagaluru. With 9 years of experience, he has deep knowledge of zoning regulations, approvals, and future growth corridors.',
     photo: { _type: 'image', asset: { _ref: 'agent-5' } },
-    contact: { phone: '+91 98765 43214', email: 'kiran@vrjrealty.com', whatsapp: '+91 98765 43214', officeAddress: 'VRJ Realty, Chikkamagaluru Branch' },
+    contact: { phone: '+91 98765 43214', email: 'kiran@vrjrealty.com', whatsapp: '+91 98765 43214', officeAddress: 'VRJ Developers and Interiors, Chikkamagaluru Branch' },
     socialLinks: { linkedin: '#' },
     licenseNumber: 'REA/KAR/2015/056',
     languages: ['English', 'Hindi', 'Kannada', 'Tulu'],
@@ -120,7 +120,7 @@ const mockAgents = [
     title: 'Villa Specialist',
     bio: 'Deepak focuses exclusively on luxury villas and independent houses in premium locations. His 6 years of experience and network of developers give clients exclusive access to off-market and pre-launch villa projects.',
     photo: { _type: 'image', asset: { _ref: 'agent-6' } },
-    contact: { phone: '+91 98765 43215', email: 'deepak@vrjrealty.com', whatsapp: '+91 98765 43215', officeAddress: 'VRJ Realty, Electronic City, Bengaluru' },
+    contact: { phone: '+91 98765 43215', email: 'deepak@vrjrealty.com', whatsapp: '+91 98765 43215', officeAddress: 'VRJ Developers and Interiors, Electronic City, Bengaluru' },
     socialLinks: { linkedin: '#', instagram: '#' },
     licenseNumber: 'REA/KAR/2018/089',
     languages: ['English', 'Hindi', 'Kannada', 'Marathi'],
@@ -140,7 +140,7 @@ const mockAgents = [
     title: 'Rental Specialist',
     bio: 'Meera is our rental expert with 5 years of experience helping tenants find their ideal rental homes and landlords find reliable tenants. She manages a portfolio of 200+ rental properties across Bengaluru.',
     photo: { _type: 'image', asset: { _ref: 'agent-7' } },
-    contact: { phone: '+91 98765 43216', email: 'meera@vrjrealty.com', whatsapp: '+91 98765 43216', officeAddress: 'VRJ Realty, HSR Layout, Bengaluru' },
+    contact: { phone: '+91 98765 43216', email: 'meera@vrjrealty.com', whatsapp: '+91 98765 43216', officeAddress: 'VRJ Developers and Interiors, HSR Layout, Bengaluru' },
     socialLinks: { linkedin: '#', instagram: '#' },
     licenseNumber: 'REA/KAR/2019/134',
     languages: ['English', 'Hindi', 'Kannada', 'Malayalam'],
@@ -160,7 +160,7 @@ const mockAgents = [
     title: 'Investment Advisor',
     bio: 'Arjun combines real estate expertise with financial planning to help clients build wealth through property investment. 11 years of experience in market analysis, portfolio building, and exit strategies for HNIs and NRIs.',
     photo: { _type: 'image', asset: { _ref: 'agent-8' } },
-    contact: { phone: '+91 98765 43217', email: 'arjun@vrjrealty.com', whatsapp: '+91 98765 43217', officeAddress: 'VRJ Realty, Whitefield, Bengaluru' },
+    contact: { phone: '+91 98765 43217', email: 'arjun@vrjrealty.com', whatsapp: '+91 98765 43217', officeAddress: 'VRJ Developers and Interiors, Whitefield, Bengaluru' },
     socialLinks: { linkedin: '#', twitter: '#' },
     licenseNumber: 'REA/KAR/2013/067',
     languages: ['English', 'Hindi', 'Kannada', 'Punjabi'],
@@ -301,7 +301,7 @@ export default function AgentsPage() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-muted">
-                        <svg className="w-16 h-16 text-muted-foreground/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></path></svg>
+                        <svg className="w-16 h-16 text-muted-foreground/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                       </div>
                     )}
                     <div className="absolute top-3 left-3 right-3 flex justify-between">
@@ -364,7 +364,7 @@ export default function AgentsPage() {
       <section className="py-20 lg:py-28 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Why Choose VRJ Realty Agents?</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Why Choose VRJ Developers and Interiors Agents?</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Our agents are more than just property consultants - they are your trusted partners in one of life's most important decisions.</p>
           </div>
 
@@ -409,3 +409,4 @@ export default function AgentsPage() {
     </div>
   )
 }
+

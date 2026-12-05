@@ -1,227 +1,210 @@
-'use client'
+import Image from 'next/image';
+import Link from 'next/link';
+import { format } from 'date-fns';
+import { urlFor } from '@/app/lib/sanity';
+import type { SanityImageSource } from '@sanity/image-url';
 
-import Image from 'next/image'
-import { Heart, MapPin, Bed, Bath, Square, Tag, ExternalLink, User } from 'lucide-react'
-import { cn, formatPrice, formatArea, getPropertyTypeLabel, getPriceTypeLabel, getStatusLabel, getStatusColor } from '@/lib/utils'
-import { urlFor } from '@/lib/sanity'
-import type { Property, SanityImage } from '@/app/types'
-import { useState } from 'react'
-
-interface PropertyCardProps {
-  property: Property
-  variant?: 'default' | 'featured' | 'compact'
-  onFavoriteToggle?: (propertyId: string) => void
-  isFavorite?: boolean
+export interface PropertyCardProps {
+  id: string;
+  title: string;
+  location: string;
+  price: number;
+  priceTag?: string;
+  bedrooms: number;
+  bathrooms: number;
+  area: number;
+  propertyType: string;
+  images: (string | SanityImageSource)[];
+  agent?: {
+    name: string;
+    photo: string | SanityImageSource;
+    phone: string;
+    email: string;
+  };
+  listedDate: string;
+  featured?: boolean;
+  variant?: 'default' | 'compact';
+  hidePrice?: boolean;
 }
 
-export function PropertyCard({
-  property,
+interface PropertyCardPropsWithDefaults extends PropertyCardProps {
+  variant: 'default' | 'compact';
+}
+
+export default function PropertyCard({
+  id,
+  title,
+  location,
+  price,
+  priceTag,
+  bedrooms,
+  bathrooms,
+  area,
+  propertyType,
+  images,
+  agent,
+  listedDate,
+  featured = false,
   variant = 'default',
-  onFavoriteToggle,
-  isFavorite = false,
-}: PropertyCardProps) {
-  const [imageError, setImageError] = useState(false)
-  const firstImage = property.images?.[0] as SanityImage | undefined
-  const imageUrl = firstImage ? urlFor(firstImage).width(400).height(300).url() : null
+  hidePrice = false,
+}: PropertyCardPropsWithDefaults) {
+  const isCompact = variant === 'compact';
+  const primaryImageRef = images[0];
+  const primaryImage = primaryImageRef
+    ? (typeof primaryImageRef === 'string' ? primaryImageRef : urlFor(primaryImageRef).url())
+    : '/images/property-placeholder.svg';
+  const agentPhoto = agent?.photo
+    ? (typeof agent.photo === 'string' ? agent.photo : urlFor(agent.photo).url())
+    : '/agent-placeholder.svg';
 
-  const handleImageError = () => setImageError(true)
+const formatPrice = (price: number) => {
+    if (price >= 10000000) {
+      return `₹${(price / 10000000).toFixed(2)} Cr onwards`;
+    }
+    if (price >= 100000) {
+      return `₹${(price / 100000).toFixed(2)} L onwards`;
+    }
+    return `₹${price.toLocaleString()} onwards`;
+  };
 
-  if (variant === 'compact') {
-    return (
-      <div className="flex gap-3 p-3 bg-background rounded-xl border border-border hover:border-primary/50 transition-colors">
-        <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
-          {imageUrl && !imageError ? (
-            <Image
-              src={imageUrl}
-              alt={property.title}
-              fill
-              className="object-cover"
-              onError={handleImageError}
-              sizes="96px"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-              <Home className="w-6 h-6" />
-            </div>
-          )}
-        </div>
-        <div className="flex-1 min-w-0">
-          <h4 className="font-medium text-foreground truncate">{property.title}</h4>
-          <p className="text-sm text-muted-foreground truncate">{property.location?.city}, {property.location?.state}</p>
-          <div className="flex items-center gap-2 mt-1">
-            <span className="text-lg font-bold text-primary">{formatPrice(property.price, property.priceType)}</span>
-            <span className="text-xs text-muted-foreground">{getPriceTypeLabel(property.priceType)}</span>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  const isFeatured = variant === 'featured' || property.featured
+  const formatDate = (dateString: string) => {
+    try {
+      return format(new Date(dateString), 'MMM d, yyyy');
+    } catch {
+      return dateString;
+    }
+  };
 
   return (
     <article
-      className={cn(
-        'group relative bg-background rounded-2xl overflow-hidden border border-border',
-        'transition-all duration-300 hover:shadow-xl hover:border-primary/50',
-        isFeatured && 'ring-2 ring-primary/20'
-      )}
+      className={`
+        group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm
+        border border-gray-100 dark:border-gray-700
+        transition-all duration-300 hover:shadow-lg
+        ${isCompact ? 'flex flex-col md:flex-row' : 'flex flex-col'}
+        ${featured ? 'ring-2 ring-primary-500' : ''}
+      `}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
-        {imageUrl && !imageError ? (
-          <Image
-            src={imageUrl}
-            alt={property.title}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            onError={handleImageError}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-muted">
-            <Home className="w-12 h-12 text-muted-foreground/50" />
-          </div>
+      <Link
+        href={`/properties/${id}`}
+        className={`relative block overflow-hidden ${isCompact ? 'w-full md:w-64 md:flex-shrink-0' : 'aspect-video'}`}
+        aria-label={`View details for ${title}`}
+      >
+        <Image
+          src={primaryImage}
+          alt={`${title} property image`}
+          fill
+          sizes={isCompact ? '(max-width: 768px) 100vw, 256px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+          className={`object-cover transition-transform duration-500 group-hover:scale-105 ${isCompact ? 'h-full' : ''}`}
+        />
+        {featured && (
+          <span className="absolute top-3 left-3 px-2 py-1 bg-primary-600 text-white text-xs font-medium rounded-full">
+            Featured
+          </span>
         )}
+      </Link>
 
-        <div className="absolute top-3 left-3 right-3 flex justify-between">
-          {property.newArrival && (
-            <span className="bg-primary text-primary-foreground text-xs font-medium px-2 py-1 rounded-full animate-pulse-subtle">
-              New Arrival
-            </span>
-          )}
-          {property.featured && (
-            <span className="bg-amber-500 text-white text-xs font-medium px-2 py-1 rounded-full">
+      <div className={`${isCompact ? 'flex-1 p-4' : 'p-4 flex-1'}`}>
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <h3 className={`${isCompact ? 'text-base' : 'text-lg'} font-semibold text-gray-900 dark:text-white line-clamp-1`}>
+            {title}
+          </h3>
+          {featured && !isCompact && (
+            <span className="px-2 py-0.5 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-xs font-medium rounded-full flex-shrink-0">
               Featured
             </span>
           )}
-          {property.offer && (
-            <span className={cn(
-              'text-xs font-medium px-2 py-1 rounded-full',
-              property.offer.badgeColor === 'red' && 'bg-red-500 text-white',
-              property.offer.badgeColor === 'orange' && 'bg-orange-500 text-white',
-              property.offer.badgeColor === 'green' && 'bg-green-500 text-white',
-              property.offer.badgeColor === 'blue' && 'bg-blue-500 text-white',
-              property.offer.badgeColor === 'purple' && 'bg-purple-500 text-white',
-            )}>
-              {property.offer.badgeText || 'Offer'}
-            </span>
-          )}
-
-          <button
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              onFavoriteToggle?.(property._id)
-            }}
-            className={cn(
-              'w-8 h-8 rounded-full flex items-center justify-center transition-all',
-              'bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm',
-              'hover:scale-110 hover:shadow-lg',
-              isFavorite ? 'text-red-500 fill-red-500' : 'text-muted-foreground hover:text-red-500'
-            )}
-            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-          >
-            <Heart className={cn('w-4 h-4', isFavorite && 'fill-current')} />
-          </button>
         </div>
 
-        <div className="absolute bottom-3 left-3 right-3">
-          <span className={cn(
-            'inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium',
-            getStatusColor(property.status)
-          )}>
-            {getStatusLabel(property.status)}
+        <p className={`${isCompact ? 'text-xs' : ''} text-gray-500 dark:text-gray-400 text-sm mb-3 line-clamp-1`}>
+          <svg className="inline w-3.5 h-3.5 mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          {location}
+        </p>
+
+<div className={`${isCompact ? 'flex-wrap gap-2' : ''} flex items-center justify-between mb-3`}>
+          {!hidePrice && (
+            <div className={`${isCompact ? 'text-xl' : 'text-2xl'} font-bold text-gray-900 dark:text-white`}>
+              {priceTag || formatPrice(price)}
+            </div>
+          )}
+          <span className={`${isCompact ? 'text-[10px] py-0.5' : ''} px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs font-medium rounded-full`}>
+            {propertyType}
           </span>
         </div>
-      </div>
 
-      <div className="p-4 space-y-3">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <h3 className="font-semibold text-foreground truncate group-hover:text-primary transition-colors">
-              {property.title}
-            </h3>
-            <p className="text-sm text-muted-foreground flex items-center gap-1 truncate">
-              <MapPin className="w-3 h-3 flex-shrink-0" />
-              {property.location?.address && `${property.location.address}, `}
-              {property.location?.city}{property.location?.state && `, ${property.location.state}`}
-            </p>
-          </div>
-          <div className="text-right flex-shrink-0">
-            <p className="text-xl font-bold text-primary">{formatPrice(property.price, property.priceType)}</p>
-            <p className="text-xs text-muted-foreground">{getPriceTypeLabel(property.priceType)}</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4 text-sm text-muted-foreground border-t border-border pt-3">
-          {property.features?.bedrooms && (
-            <span className="flex items-center gap-1">
-              <Bed className="w-4 h-4" />
-              {property.features.bedrooms} BHK
-            </span>
-          )}
-          {property.features?.bathrooms && (
-            <span className="flex items-center gap-1">
-              <Bath className="w-4 h-4" />
-              {property.features.bathrooms} Bath
-            </span>
-          )}
-          {property.features?.area && (
-            <span className="flex items-center gap-1">
-              <Square className="w-4 h-4" />
-              {formatArea(property.features.area)}
-            </span>
-          )}
-          {property.features?.parking && property.features.parking > 0 && (
-            <span className="flex items-center gap-1">
-              <Square className="w-4 h-4" />
-              {property.features.parking} Parking
-            </span>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className={cn(
-            'px-2 py-0.5 rounded-full text-xs font-medium',
-            'bg-primary/10 text-primary'
-          )}>
-            {getPropertyTypeLabel(property.propertyType)}
+        <div className={`${isCompact ? 'flex-wrap gap-2' : ''} flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4`}>
+          <span className="flex items-center gap-1" title="Bedrooms">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            {bedrooms} BHK
           </span>
-          {property.category && (
-            <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">
-              {property.category.name}
-            </span>
-          )}
+          <span className="flex items-center gap-1" title="Bathrooms">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 6l6 6M9 18l6-6" />
+            </svg>
+            {bathrooms} Bath
+          </span>
+          <span className="flex items-center gap-1" title="Area">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+            </svg>
+            {area.toLocaleString()} sqft
+          </span>
         </div>
 
-        {property.agent && (
-          <div className="flex items-center gap-2 pt-2 border-t border-border">
-            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden flex-shrink-0">
-              {property.agent.photo ? (
-                <Image
-                  src={urlFor(property.agent.photo as SanityImage).width(32).height(32).url()}
-                  alt={property.agent.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <User className="w-4 h-4 text-primary" />
-              )}
+{!isCompact && agent && (
+          <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700">
+            <div className="flex items-center gap-3">
+              <Image
+                src={agentPhoto}
+                alt={`${agent.name} - Agent photo`}
+                width={32}
+                height={32}
+                className="rounded-full object-cover ring-2 ring-white dark:ring-gray-800"
+              />
+              <div>
+                <p className="text-sm font-medium text-gray-900 dark:text-white">{agent.name}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Listed {formatDate(listedDate)}</p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-foreground truncate">{property.agent.name}</p>
-              <p className="text-xs text-muted-foreground truncate">{property.agent.title || 'Agent'}</p>
-            </div>
+            <a
+              href={`tel:${agent.phone}`}
+              className="px-3 py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition-colors"
+            >
+              Contact
+            </a>
           </div>
         )}
 
-        <a
-          href={`/properties/${property.slug.current}`}
-          className="block w-full text-center py-2.5 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
-        >
-          View Details
-          <ExternalLink className="w-4 h-4" />
-        </a>
+{isCompact && agent && (
+          <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700 mt-auto">
+            <div className="flex items-center gap-2 min-w-0">
+              <Image
+                src={agentPhoto}
+                alt={`${agent.name} - Agent photo`}
+                width={32}
+                height={32}
+                className="rounded-full object-cover ring-2 ring-white dark:ring-gray-800 flex-shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-gray-900 dark:text-white truncate">{agent.name}</p>
+                <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">Listed {formatDate(listedDate)}</p>
+              </div>
+            </div>
+            <a
+              href={`tel:${agent.phone}`}
+              className="px-2.5 py-1 bg-primary-600 hover:bg-primary-700 text-white text-xs font-medium rounded-lg transition-colors flex-shrink-0"
+            >
+              Contact
+            </a>
+          </div>
+        )}
       </div>
     </article>
-  )
+  );
 }
+

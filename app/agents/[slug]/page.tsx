@@ -1,14 +1,10 @@
-'use client'
-
-import { useParams } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import { 
   MapPin, Phone, Mail, Star, Award, Building, Home, 
-  Users, Check, Linkedin, Instagram, Facebook, Twitter,
-  ArrowLeft, Calendar, MessageSquare, Send, Loader2
+  Users, Check, ArrowLeft, Calendar, MessageSquare, Send, Loader2
 } from 'lucide-react'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel, getStatusColor, getStatusLabel } from '@/app/lib/utils'
 import { urlFor } from '@/app/lib/sanity'
 import { generateAgentMetadata, agentSchema } from '@/app/lib/seo'
 import { Metadata } from 'next'
@@ -21,7 +17,7 @@ const mockAgents: Record<string, any> = {
     title: 'Senior Real Estate Agent',
     bio: 'With over 12 years of experience in Bengaluru luxury real estate, Rajesh has helped 200+ families find their dream homes. He specializes in premium villas, high-end apartments, and investment properties across Whitefield, Koramangala, and Indiranagar. His deep market knowledge and strong negotiation skills have earned him a reputation as one of the most trusted agents in the city.',
     photo: { _type: 'image', asset: { _ref: 'agent-1' } },
-    contact: { phone: '+91 98765 43210', email: 'rajesh@vrjrealty.com', whatsapp: '+91 98765 43210', officeAddress: 'VRJ Realty, Whitefield, Bengaluru' },
+    contact: { phone: '+91 98765 43210', email: 'rajesh@vrjrealty.com', whatsapp: '+91 98765 43210', officeAddress: 'VRJ Developers and Interiors, Whitefield, Bengaluru' },
     socialLinks: { linkedin: '#', instagram: '#', facebook: '#', twitter: '#' },
     licenseNumber: 'REA/KAR/2012/001',
     languages: ['English', 'Hindi', 'Kannada', 'Telugu'],
@@ -41,7 +37,7 @@ const mockAgents: Record<string, any> = {
     title: 'Property Consultant',
     bio: 'Priya brings 8 years of expertise in residential real estate with a focus on first-time homebuyers and young professionals. Her deep knowledge of Bengaluru neighborhoods helps clients find the perfect balance of lifestyle and investment value. She is known for her patient approach and ability to simplify complex decisions.',
     photo: { _type: 'image', asset: { _ref: 'agent-2' } },
-    contact: { phone: '+91 98765 43211', email: 'priya@vrjrealty.com', whatsapp: '+91 98765 43211', officeAddress: 'VRJ Realty, Koramangala, Bengaluru' },
+    contact: { phone: '+91 98765 43211', email: 'priya@vrjrealty.com', whatsapp: '+91 98765 43211', officeAddress: 'VRJ Developers and Interiors, Koramangala, Bengaluru' },
     socialLinks: { linkedin: '#', instagram: '#', facebook: '#' },
     licenseNumber: 'REA/KAR/2016/045',
     languages: ['English', 'Hindi', 'Kannada', 'Tamil'],
@@ -61,7 +57,7 @@ const mockAgents: Record<string, any> = {
     title: 'Commercial Specialist',
     bio: 'Amit is our go-to expert for commercial real estate with 10 years of experience in office spaces, retail properties, and industrial land. He has facilitated deals worth 500+ crores and works closely with corporates and investors. His network includes top developers and corporate tenants.',
     photo: { _type: 'image', asset: { _ref: 'agent-3' } },
-    contact: { phone: '+91 98765 43212', email: 'amit@vrjrealty.com', whatsapp: '+91 98765 43212', officeAddress: 'VRJ Realty, MG Road, Bengaluru' },
+    contact: { phone: '+91 98765 43212', email: 'amit@vrjrealty.com', whatsapp: '+91 98765 43212', officeAddress: 'VRJ Developers and Interiors, MG Road, Bengaluru' },
     socialLinks: { linkedin: '#', twitter: '#' },
     licenseNumber: 'REA/KAR/2014/078',
     languages: ['English', 'Hindi', 'Kannada', 'Gujarati'],
@@ -88,6 +84,11 @@ const mockProperties = [
     features: { bedrooms: 4, bathrooms: 3, area: 3500, parking: 2 },
     images: [{ _type: 'image', asset: { _ref: 'image-1' } }],
     status: 'available' as const,
+    featured: true,
+    newArrival: false,
+    publishedAt: new Date().toISOString(),
+    agent: { name: 'Rajesh Kumar', slug: { current: 'rajesh-kumar' }, photo: { _type: 'image', asset: { _ref: 'agent-1' } }, title: 'Senior Agent' },
+    category: { name: 'Luxury', slug: { current: 'luxury' } },
   },
   {
     _id: '2',
@@ -100,6 +101,11 @@ const mockProperties = [
     features: { bedrooms: 3, bathrooms: 2, area: 1800, parking: 1 },
     images: [{ _type: 'image', asset: { _ref: 'image-2' } }],
     status: 'available' as const,
+    featured: true,
+    newArrival: true,
+    publishedAt: new Date().toISOString(),
+    agent: { name: 'Priya Sharma', slug: { current: 'priya-sharma' }, photo: { _type: 'image', asset: { _ref: 'agent-2' } }, title: 'Property Consultant' },
+    category: { name: 'Residential', slug: { current: 'residential' } },
   },
   {
     _id: '3',
@@ -112,6 +118,11 @@ const mockProperties = [
     features: { bedrooms: 0, bathrooms: 2, area: 2000, parking: 5 },
     images: [{ _type: 'image', asset: { _ref: 'image-3' } }],
     status: 'available' as const,
+    featured: false,
+    newArrival: true,
+    publishedAt: new Date().toISOString(),
+    agent: { name: 'Amit Patel', slug: { current: 'amit-patel' }, photo: { _type: 'image', asset: { _ref: 'agent-3' } }, title: 'Commercial Specialist' },
+    category: { name: 'Commercial', slug: { current: 'commercial' } },
   },
   {
     _id: '4',
@@ -124,6 +135,11 @@ const mockProperties = [
     features: { bedrooms: 3, bathrooms: 2, area: 2200, parking: 1 },
     images: [{ _type: 'image', asset: { _ref: 'image-4' } }],
     status: 'available' as const,
+    featured: false,
+    newArrival: true,
+    publishedAt: new Date().toISOString(),
+    agent: { name: 'Sunita Reddy', slug: { current: 'sunita-reddy' }, photo: { _type: 'image', asset: { _ref: 'agent-4' } }, title: 'Residential Expert' },
+    category: { name: 'Residential', slug: { current: 'residential' } },
   },
   {
     _id: '5',
@@ -136,6 +152,11 @@ const mockProperties = [
     features: { bedrooms: 0, bathrooms: 0, area: 5000, parking: 0 },
     images: [{ _type: 'image', asset: { _ref: 'image-5' } }],
     status: 'available' as const,
+    featured: true,
+    newArrival: true,
+    publishedAt: new Date().toISOString(),
+    agent: { name: 'Kiran Shetty', slug: { current: 'kiran-shetty' }, photo: { _type: 'image', asset: { _ref: 'agent-5' } }, title: 'Land Specialist' },
+    category: { name: 'Land', slug: { current: 'land' } },
   },
   {
     _id: '6',
@@ -148,13 +169,13 @@ const mockProperties = [
     features: { bedrooms: 4, bathrooms: 3, area: 3200, parking: 2 },
     images: [{ _type: 'image', asset: { _ref: 'image-6' } }],
     status: 'available' as const,
+    featured: false,
+    newArrival: true,
+    publishedAt: new Date().toISOString(),
+    agent: { name: 'Deepak Jain', slug: { current: 'deepak-jain' }, photo: { _type: 'image', asset: { _ref: 'agent-6' } }, title: 'Villa Specialist' },
+    category: { name: 'Luxury', slug: { current: 'luxury' } },
   },
 ]
-
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const agent = mockAgents[params.slug] || mockAgents['rajesh-kumar']
-  return generateAgentMetadata(agent)
-}
 
 export default function AgentDetailPage({ params }: { params: { slug: string } }) {
   const agent = mockAgents[params.slug] || mockAgents['rajesh-kumar']
@@ -195,7 +216,7 @@ export default function AgentDetailPage({ params }: { params: { slug: string } }
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-muted">
-                    <svg className="w-24 h-24 text-muted-foreground/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></path></svg>
+                    <svg className="w-24 h-24 text-muted-foreground/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                   </div>
                 )}
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 text-white">
@@ -222,210 +243,170 @@ export default function AgentDetailPage({ params }: { params: { slug: string } }
               </div>
 
               <div className="p-6 space-y-6">
-                <div className="flex items-center gap-6 border-b border-border pb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Award className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-foreground">{agent.experienceYears}+</p>
-                      <p className="text-sm text-muted-foreground">Years Experience</p>
-                    </div>
+                <div>
+                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">{agent.name}</h3>
+                  <p className="text-sm text-muted-foreground">{agent.title}</p>
+                </div>
+                <div className="flex items-center gap-3 text-sm text-muted-foreground border-t border-border pt-3">
+                  <span className="flex items-center gap-1"><Building className="w-3.5 h-3.5" />{agent.experienceYears} yrs</span>
+                  <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5" />{agent.propertiesSold} sold</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {agent.specialties.slice(0, 3).map((spec: string, i: number) => (
+                    <span key={i} className="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded-full">{spec}</span>
+                  ))}
+                  {agent.specialties.length > 3 && (
+                    <span className="px-2 py-0.5 bg-muted text-muted-foreground text-xs rounded-full">+{agent.specialties.length - 3} more</span>
+                  )}
+                </div>
+                <div className="flex items-center gap-2 pt-2 border-t border-border">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Phone className="w-4 h-4 text-primary" />
                   </div>
-                  <div className="flex items-center gap-3 border-l border-border pl-6">
-                    <div className="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                      <Check className="w-6 h-6 text-green-500" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-foreground">{agent.propertiesSold}+</p>
-                      <p className="text-sm text-muted-foreground">Properties Sold</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 border-l border-border pl-6">
-                    <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
-                      <Users className="w-6 h-6 text-blue-500" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-foreground">{agent.reviewsCount}+</p>
-                      <p className="text-sm text-muted-foreground">Client Reviews</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 border-l border-border pl-6">
-                    <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
-                      <Star className="w-6 h-6 fill-current text-purple-500" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-foreground">{agent.rating}</p>
-                      <p className="text-sm text-muted-foreground">Average Rating</p>
-                    </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-foreground">Contact Agent</p>
+                    <p className="text-xs text-muted-foreground truncate">{agent.contact.phone}</p>
                   </div>
                 </div>
 
-                <div className="prose prose-gray dark:prose-invert max-w-none">
-                  <h2 className="text-xl font-bold text-foreground mb-4">About {agent.name.split(' ')[0]}</h2>
+                <div className="border-t border-border pt-6">
+                  <h3 className="font-semibold text-foreground mb-4">About {agent.name}</h3>
                   <p className="text-muted-foreground leading-relaxed">{agent.bio}</p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6 border-t border-border pt-6">
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-3">Specialties</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {agent.specialties.map((spec: string, i: number) => (
-                        <span key={i} className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">{spec}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-3">Languages Spoken</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {agent.languages.map((lang: string, i: number) => (
-                        <span key={i} className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm rounded-full">{lang}</span>
-                      ))}
+                <div className="border-t border-border pt-6">
+                  <h3 className="font-semibold text-foreground mb-4">Contact Information</h3>
+                  <div className="space-y-3">
+                    <a href={`tel:${agent.contact.phone}`} className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors">
+                      <Phone className="w-5 h-5" />
+                      <span>{agent.contact.phone}</span>
+                    </a>
+                    <a href={`mailto:${agent.contact.email}`} className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors">
+                      <Mail className="w-5 h-5" />
+                      <span>{agent.contact.email}</span>
+                    </a>
+                    <a href={`https://wa.me/${agent.contact.whatsapp?.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors">
+                      <MessageSquare className="w-5 h-5" />
+                      <span>WhatsApp</span>
+                    </a>
+                    <div className="flex items-center gap-3 text-muted-foreground">
+                      <MapPin className="w-5 h-5" />
+                      <span>{agent.contact.officeAddress}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="border-t border-border pt-6">
-                  <h2 className="text-xl font-bold text-foreground mb-4">Active Listings</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {properties.map((property) => (
-                      <Link key={property._id} href={`/properties/${property.slug.current}`} className="group bg-background rounded-xl border border-border overflow-hidden hover:border-primary/50 hover:shadow-lg transition-all">
-                        <div className="relative aspect-[4/3]">
-                          {property.images[0] ? (
-                            <Image
-                              src={urlFor(property.images[0] as any).width(400).height(300).url()}
-                              alt={property.title}
-                              fill
-                              className="object-cover group-hover:scale-105 transition-transform duration-300"
-                              sizes="(max-width: 640px) 100vw, 50vw"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-muted">
-                              <Home className="w-12 h-12 text-muted-foreground/50" />
-                            </div>
-                          )}
-                          <div className="absolute top-2 left-2 right-2 flex justify-between">
-                            <span className={cn(
-                              'px-2 py-1 rounded-full text-xs font-medium',
-                              property.status === 'available' ? 'bg-green-500 text-white' :
-                              property.status === 'pending' ? 'bg-yellow-500 text-white' : 'bg-gray-500 text-white'
-                            )}>
-                              {property.status}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="p-3">
-                          <h4 className="font-medium text-foreground group-hover:text-primary transition-colors truncate">{property.title}</h4>
-                          <p className="text-sm text-muted-foreground mt-1">{property.location.city}</p>
-                          <div className="flex items-center justify-between mt-2">
-                            <span className="text-lg font-bold text-primary">{formatPrice(property.price, property.priceType)}</span>
-                            <span className="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded-full">{getPropertyTypeLabel(property.propertyType)}</span>
-                          </div>
-                        </div>
-                      </Link>
+                  <h3 className="font-semibold text-foreground mb-4">Specialties</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {agent.specialties.map((spec: string, i: number) => (
+                      <span key={i} className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">{spec}</span>
                     ))}
                   </div>
-                  {properties.length > 0 && (
-                    <div className="text-center mt-6">
-                      <Link href="/agents" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">
-                        View All Listings
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                      </Link>
-                    </div>
-                  )}
+                </div>
+
+                <div className="border-t border-border pt-6">
+                  <h3 className="font-semibold text-foreground mb-4">Languages</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {agent.languages.map((lang: string, i: number) => (
+                      <span key={i} className="px-3 py-1 bg-muted text-muted-foreground text-sm rounded-full">{lang}</span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-1">
-              <div className="sticky top-24 space-y-6">
-                <div className="bg-gradient-to-br from-primary to-pink-500 rounded-2xl p-6 text-white">
-                  <h3 className="font-semibold text-lg mb-2">Connect with {agent.name.split(' ')[0]}</h3>
-                  <p className="text-white/80 text-sm mb-4">Get expert guidance for your property journey. Free consultation available.</p>
-                  <div className="space-y-3">
-                    <a href={`tel:${agent.contact.phone}`} className="flex items-center gap-3 bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition-colors">
-                      <Phone className="w-5 h-5" />
-                      <div className="text-left">
-                        <p className="font-medium">Call Now</p>
-                        <p className="text-sm text-white/70">{agent.contact.phone}</p>
+            <div className="bg-background rounded-2xl border border-border p-6">
+              <h3 className="font-semibold text-foreground mb-4">Listings by {agent.name}</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {properties.map((property) => (
+                  <Link key={property._id} href={`/properties/${property.slug.current}`} className="group">
+                    <div className="bg-background rounded-xl border border-border overflow-hidden hover:border-primary/50 hover:shadow-lg transition-all">
+                      <div className="relative aspect-[4/3] overflow-hidden">
+                        {property.images?.[0] && (
+                          <Image
+                            src={urlFor(property.images[0] as any).width(400).height(300).url()}
+                            alt={(property.images[0] as any).alt || property.title}
+                            fill
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          />
+                        )}
+                        <div className="absolute top-3 left-3 flex gap-2">
+                          <span className={cn('px-2 py-1 text-xs font-medium rounded-full', getStatusColor(property.status))}>
+                            {getStatusLabel(property.status)}
+                          </span>
+                          <span className="px-2 py-1 bg-muted/80 backdrop-blur-sm text-xs font-medium rounded-full">
+                            {getPropertyTypeLabel(property.propertyType)}
+                          </span>
+                        </div>
                       </div>
-                    </a>
-                    <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition-colors">
-                      <MessageSquare className="w-5 h-5" />
-                      <div className="text-left">
-                        <p className="font-medium">WhatsApp</p>
-                        <p className="text-sm text-white/70">Instant response</p>
+                      <div className="p-4">
+                        <h4 className="font-medium text-foreground group-hover:text-primary transition-colors truncate">{property.title}</h4>
+                        <p className="text-sm text-muted-foreground mt-1">{property.location.city}</p>
+                        <div className="mt-3 flex items-center justify-between">
+                          <span className="text-lg font-bold text-primary">{formatPrice(property.price, property.priceType)}</span>
+                          <span className="text-sm text-muted-foreground">{getPropertyTypeLabel(property.propertyType)}</span>
+                        </div>
                       </div>
-                    </a>
-                    <a href={`mailto:${agent.contact.email}`} className="flex items-center gap-3 bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition-colors">
-                      <Mail className="w-5 h-5" />
-                      <div className="text-left">
-                        <p className="font-medium">Email</p>
-                        <p className="text-sm text-white/70">{agent.contact.email}</p>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="bg-background rounded-2xl border border-border p-6">
-                  <h3 className="font-semibold text-foreground mb-4">Schedule a Meeting</h3>
-                  <p className="text-sm text-muted-foreground mb-4">Book a free 30-minute consultation at your convenience.</p>
-                  <Link href="/booking" className="w-full px-4 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors text-center block">
-                    Book Consultation
+                    </div>
                   </Link>
-                </div>
+                ))}
+              </div>
+            </div>
+          </div>
 
-                <div className="bg-background rounded-2xl border border-border p-6">
-                  <h3 className="font-semibold text-foreground mb-4">Office Location</h3>
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
-                    <span>{agent.contact.officeAddress}</span>
-                  </div>
-                  <div className="mt-4 flex gap-2">
-                    <a href="#" className="flex-1 px-3 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium text-center hover:bg-primary/90 transition-colors">
-                      Get Directions
-                    </a>
-                    <a href={`https://wa.me/${agent.contact.whatsapp?.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex-1 px-3 py-2 border border-border text-foreground rounded-lg text-sm font-medium text-center hover:border-primary hover:text-primary transition-colors">
-                      WhatsApp Location
-                    </a>
-                  </div>
-                </div>
+          <div className="lg:col-span-1 space-y-6">
+            <div className="bg-background rounded-2xl border border-border p-6">
+              <h3 className="font-semibold text-foreground mb-4">Contact {agent.name}</h3>
+              <div className="space-y-3">
+                <a href={`tel:${agent.contact.phone}`} className="flex items-center gap-3 w-full px-4 py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition-colors text-center">
+                  <Phone className="w-5 h-5" />
+                  Call Now
+                </a>
+                <a href={`https://wa.me/${agent.contact.whatsapp?.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 w-full px-4 py-3 border border-border text-foreground rounded-lg font-medium hover:border-primary hover:text-primary transition-colors text-center">
+                  <MessageSquare className="w-5 h-5" />
+                  WhatsApp
+                </a>
+                <a href={`mailto:${agent.contact.email}`} className="flex items-center gap-3 w-full px-4 py-3 border border-border text-foreground rounded-lg font-medium hover:border-primary hover:text-primary transition-colors text-center">
+                  <Mail className="w-5 h-5" />
+                  Email
+                </a>
+              </div>
+            </div>
 
-                <div className="bg-background rounded-2xl border border-border p-6">
-                  <h3 className="font-semibold text-foreground mb-4">Credentials</h3>
-                  <dl className="space-y-3 text-sm">
-                    <div className="flex justify-between"><span className="text-muted-foreground">License Number</span><span className="text-foreground font-mono">{agent.licenseNumber}</span></div>
-                    <div className="flex justify-between"><span className="text-muted-foreground">RERA Registered</span><span className="text-green-600 font-medium">Yes</span></div>
-                    <div className="flex justify-between"><span className="text-muted-foreground">Member Since</span><span className="text-foreground">{new Date(agent.joinedAt).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</span></div>
-                    <div className="flex justify-between"><span className="text-muted-foreground">Status</span><span className="text-green-600 font-medium">Active</span></div>
-                  </dl>
-                </div>
+            <div className="bg-gradient-to-br from-primary to-pink-500 rounded-2xl p-6 text-white">
+              <h3 className="font-semibold mb-2">Schedule a Meeting</h3>
+              <p className="text-white/80 text-sm mb-4">Book a free consultation with {agent.name}</p>
+              <a href="/booking" className="inline-flex items-center gap-2 bg-white text-primary px-4 py-2 rounded-lg font-medium hover:bg-white/90 transition-colors">
+                Book Now
+                <ArrowLeft className="w-4 h-4 -rotate-90" />
+              </a>
+            </div>
 
-                <div className="bg-background rounded-2xl border border-border p-6">
-                  <h3 className="font-semibold text-foreground mb-4">Follow {agent.name.split(' ')[0]}</h3>
-                  <div className="flex gap-3">
-                    {agent.socialLinks.linkedin && (
-                      <a href={agent.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
-                        <Linkedin className="w-5 h-5" />
-                      </a>
-                    )}
-                    {agent.socialLinks.instagram && (
-                      <a href={agent.socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-pink-500 hover:text-white hover:border-pink-500 transition-colors">
-                        <Instagram className="w-5 h-5" />
-                      </a>
-                    )}
-                    {agent.socialLinks.facebook && (
-                      <a href={agent.socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-colors">
-                        <Facebook className="w-5 h-5" />
-                      </a>
-                    )}
-                    {agent.socialLinks.twitter && (
-                      <a href={agent.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-sky-500 hover:text-white hover:border-sky-500 transition-colors">
-                        <Twitter className="w-5 h-5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+            <div className="bg-background rounded-2xl border border-border p-6">
+              <h3 className="font-semibold text-foreground mb-4">Follow {agent.name.split(' ')[0]}</h3>
+              <div className="flex gap-3">
+                {agent.socialLinks?.linkedin && (
+                  <a href={agent.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                  </a>
+                )}
+                {agent.socialLinks?.instagram && (
+                  <a href={agent.socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  </a>
+                )}
+                {agent.socialLinks?.facebook && (
+                  <a href={agent.socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  </a>
+                )}
+                {agent.socialLinks?.twitter && (
+                  <a href={agent.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                  </a>
+                )}
               </div>
             </div>
           </div>

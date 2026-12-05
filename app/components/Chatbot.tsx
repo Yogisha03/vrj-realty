@@ -2,8 +2,8 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { MessageSquare, X, Send, Loader2, Check, Star, Home, User, Phone, Mail, Calendar, Bot, Zap, ImageIcon, MapPin } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { generateWhatsAppLink } from '@/lib/whatsapp'
+import { cn } from '@/app/lib/utils'
+import { generateWhatsAppLink } from '@/app/lib/whatsapp'
 
 interface Message {
   id: string
@@ -27,7 +27,7 @@ export function Chatbot({
   propertySlug,
   agentPhone,
   initialMessage,
-  companyName = 'VRJ Realty',
+  companyName = 'VRJ Developers and Interiors',
   logo = '/logo.svg',
 }: ChatbotProps) {
   const [isOpen, setIsOpen] = useState(false)
@@ -46,7 +46,13 @@ export function Chatbot({
   const [submitted, setSubmitted] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const chatRef = useRef<HTMLDivElement>(null)
-  const sessionIdRef = useRef<string>(`session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`)
+  const sessionIdRef = useRef<string>('')
+  
+  useEffect(() => {
+    if (!sessionIdRef.current) {
+      sessionIdRef.current = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    }
+  }, [])
 
   const whatsappNumber = agentPhone || process.env.NEXT_PUBLIC_WHATSAPP_AGENT_PHONE || '+918748899872'
   const companyEmail = process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'yogishbr@gmail.com'
@@ -111,7 +117,7 @@ You can ask me about:
     const msg = userMsg.toLowerCase()
 
     if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey') || msg === 'start') {
-      return `👋 Hello! Welcome to VRJ Realty. I'm your virtual assistant. How can I help you today?
+      return `👋 Hello! Welcome to VRJ Developers and Interiors. I'm your virtual assistant. How can I help you today?
 
 You can ask me about:
 🏠 Property listings (buy/rent)
@@ -160,7 +166,7 @@ Our agent will reach out within 15 minutes via WhatsApp!`
     }
 
     if (msg.includes('thank') || msg.includes('thanks') || msg.includes('bye') || msg.includes('goodbye')) {
-      return `Thank you for contacting VRJ Realty! 🏠
+      return `Thank you for contacting VRJ Developers and Interiors! 🏠
 
 Our agent has been notified and will reach out to you on WhatsApp shortly at the number you provided.
 
@@ -643,3 +649,4 @@ Or choose from these quick options:
     </div>
   )
 }
+

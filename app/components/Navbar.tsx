@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { Menu, X, Home, Building, Star, MapPin, Phone, Mail, User, Heart, LogIn, LogOut, LayoutDashboard, ShoppingBag } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { createSupabaseClient } from '@/lib/supabase'
+import { Menu, X, Home, Building, Star, MapPin, Phone, Mail, User, Heart, LogIn, LogOut, LayoutDashboard, ShoppingBag, Tag } from 'lucide-react'
+import { cn } from '@/app/lib/utils'
+import { createSupabaseClient } from '@/app/lib/supabase/client'
 import { Chatbot } from './Chatbot'
 
 const navigation = [
@@ -55,12 +55,12 @@ export function Navbar() {
       )}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
-            <Link href="/" className="flex items-center gap-2" aria-label="VRJ Realty Home">
+            <Link href="/" className="flex items-center gap-2" aria-label="VRJ Developers and Interiors Home">
               <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-primary flex items-center justify-center">
                 <Building className="w-5 h-5 lg:w-6 lg:h-6 text-primary-foreground" />
               </div>
               <div className="hidden sm:block">
-                <span className="font-bold text-xl lg:text-2xl text-foreground">VRJ Realty</span>
+                <span className="font-bold text-xl lg:text-2xl text-foreground">VRJ Developers and Interiors</span>
                 <p className="text-xs font-medium bg-gradient-to-r from-primary via-pink-500 to-rose-500 bg-clip-text text-transparent tracking-wider mt-0.5">
                   Your dream is our Goal
                 </p>
@@ -68,20 +68,23 @@ export function Navbar() {
             </Link>
 
             <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={cn(
-                    'flex items-center gap-1.5 text-sm font-medium transition-colors',
-                    'text-muted-foreground hover:text-primary',
-                    'px-2 py-1.5 rounded-lg hover:bg-primary/10'
-                  )}
-                >
-                  <item.icon className="w-4 h-4" />
-                  {item.name}
-                </Link>
-              ))}
+              {navigation.map((item) => {
+                const Icon = item.icon
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className={cn(
+                      'flex items-center gap-1.5 text-sm font-medium transition-colors',
+                      'text-muted-foreground hover:text-primary',
+                      'px-2 py-1.5 rounded-lg hover:bg-primary/10'
+                    )}
+                  >
+                    <Icon className="w-4 h-4" />
+                    {item.name}
+                  </Link>
+                )
+              })}
             </nav>
 
             <div className="hidden lg:flex items-center gap-3">
@@ -156,20 +159,23 @@ export function Navbar() {
         {isOpen && (
           <div className="lg:hidden border-t border-border bg-background animate-slide-down">
             <nav className="px-4 py-4 space-y-2" aria-label="Mobile navigation">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className={cn(
-                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium transition-colors',
-                    'text-muted-foreground hover:text-primary hover:bg-primary/10'
-                  )}
-                >
-                  <item.icon className="w-5 h-5" />
-                  {item.name}
-                </Link>
-              ))}
+              {navigation.map((item) => {
+                const Icon = item.icon
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    className={cn(
+                      'flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium transition-colors',
+                      'text-muted-foreground hover:text-primary hover:bg-primary/10'
+                    )}
+                  >
+                    <Icon className="w-5 h-5" />
+                    {item.name}
+                  </Link>
+                )
+              })}
               <hr className="border-border my-2" />
               <a
                 href={`https://wa.me/${whatsappNumber.replace(/\D/g, '')}`}
@@ -222,9 +228,10 @@ export function Navbar() {
       </header>
 
       <Chatbot
-        companyName="VRJ Realty"
+        companyName="VRJ Developers and Interiors"
         logo="/logo.svg"
       />
     </>
   )
 }
+

@@ -4,7 +4,7 @@ import { schemaTypes } from './sanity/schema'
 
 export default defineConfig({
   name: 'vrj-realty',
-  title: 'VRJ Realty',
+  title: 'VRJ Developers and Interiors',
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || '',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   plugins: [structureTool()],

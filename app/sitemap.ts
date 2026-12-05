@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next'
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://vrjrealty.com'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = [
+  const staticPages: MetadataRoute.Sitemap = [
     {
       url: siteUrl,
       lastModified: new Date(),
@@ -67,20 +67,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   const propertyTypes = ['apartment', 'villa', 'house', 'commercial', 'land']
-  const propertyTypePages = propertyTypes.map(type => ({
+  const propertyTypePages: MetadataRoute.Sitemap = propertyTypes.map(type => ({
     url: `${siteUrl}/properties?type=${type}`,
     lastModified: new Date(),
-    changeFrequency: 'daily' as const,
+    changeFrequency: 'daily',
     priority: 0.7,
   }))
 
   const cities = ['bengaluru', 'chikkamagaluru', 'whitefield', 'koramangala', 'indiranagar', 'jayanagar', 'hsr-layout', 'electronic-city', 'mg-road', 'sarjapur-road']
-  const cityPages = cities.map(city => ({
+  const cityPages: MetadataRoute.Sitemap = cities.map(city => ({
     url: `${siteUrl}/properties?city=${city}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
+    changeFrequency: 'weekly',
     priority: 0.6,
   }))
 
   return [...staticPages, ...propertyTypePages, ...cityPages]
 }
+

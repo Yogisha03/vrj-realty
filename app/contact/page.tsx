@@ -7,7 +7,7 @@ import {
   MapPin as MapPinIcon, Phone as PhoneIcon, Mail as MailIcon
 } from 'lucide-react'
 import { Tagline } from '@/app/components/Tagline'
-import { cn } from '@/lib/utils'
+import { cn } from '@/app/lib/utils'
 
 const companyEmail = process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'yogishbr@gmail.com'
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_AGENT_PHONE || '+918748899872'
@@ -16,7 +16,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}`
 const offices = [
   {
     name: 'Head Office - Bengaluru',
-    address: 'VRJ Realty, 2nd Floor, Prestige Towers,\nWhitefield Main Road, Whitefield,\nBengaluru - 560066, Karnataka',
+    address: 'VRJ Developers and Interiors, 2nd Floor, Prestige Towers,\nWhitefield Main Road, Whitefield,\nBengaluru - 560066, Karnataka',
     phone: '+91 80 4123 4567',
     email: 'bengaluru@vrjrealty.com',
     hours: 'Mon - Sat: 9:00 AM - 7:00 PM\nSunday: 10:00 AM - 4:00 PM',
@@ -25,7 +25,7 @@ const offices = [
   },
   {
     name: 'Branch Office - Chikkamagaluru',
-    address: 'VRJ Realty, Ground Floor, Coffee Plaza,\nM.G. Road, Chikkamagaluru - 577101,\nKarnataka',
+    address: 'VRJ Developers and Interiors, Ground Floor, Coffee Plaza,\nM.G. Road, Chikkamagaluru - 577101,\nKarnataka',
     phone: '+91 8262 234 567',
     email: 'chikkamagaluru@vrjrealty.com',
     hours: 'Mon - Sat: 9:30 AM - 6:30 PM\nSunday: Closed',
@@ -34,7 +34,7 @@ const offices = [
   },
   {
     name: 'Corporate Office - Koramangala',
-    address: 'VRJ Realty, 3rd Floor, Jyoti Nivas College Road,\nKoramangala 5th Block,\nBengaluru - 560095, Karnataka',
+    address: 'VRJ Developers and Interiors, 3rd Floor, Jyoti Nivas College Road,\nKoramangala 5th Block,\nBengaluru - 560095, Karnataka',
     phone: '+91 80 4123 7890',
     email: 'koramangala@vrjrealty.com',
     hours: 'Mon - Fri: 10:00 AM - 6:00 PM\nSaturday: 10:00 AM - 2:00 PM',
@@ -65,7 +65,7 @@ const faqs = [
     answer: 'We primarily cover Bengaluru (all zones) and Chikkamagaluru district. For other locations in Karnataka, please contact us.',
   },
   {
-    question: 'How do I list my property with VRJ Realty?',
+    question: 'How do I list my property with VRJ Developers and Interiors?',
     answer: 'Contact our listings team at listings@vrjrealty.com or call our office. We offer professional photography, marketing, and dedicated agent support.',
   },
 ]
@@ -128,7 +128,7 @@ export default function ContactPage() {
           </div>
           <h2 className="text-2xl font-bold text-foreground mb-2">Message Sent Successfully!</h2>
           <p className="text-muted-foreground mb-8">
-            Thank you for contacting VRJ Realty. Our team will get back to you within 24 hours.
+            Thank you for contacting VRJ Developers and Interiors. Our team will get back to you within 24 hours.
           </p>
           <div className="bg-background rounded-xl border border-border p-6 mb-6 text-left">
             <h3 className="font-semibold text-foreground mb-3">For Immediate Assistance</h3>
@@ -161,7 +161,7 @@ export default function ContactPage() {
         <Tagline variant="minimal" className="py-12 px-4" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
           <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">Contact VRJ Realty</h1>
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">Contact VRJ Developers and Interiors</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Have questions? Need assistance? Our team is here to help. 
               Reach out through any channel below or visit our offices.
@@ -458,7 +458,7 @@ export default function ContactPage() {
                 <details key={index} className="group bg-background rounded-xl border border-border overflow-hidden">
                   <summary className="flex items-center justify-between p-5 cursor-pointer list-none">
                     <h3 className="font-semibold text-foreground pr-4">{faq.question}</h3>
-                    <svg className={cn('w-5 h-5 text-muted-foreground transition-transform', activeFaq === index && 'rotate-180')} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></path></svg>
+                    <svg className={cn('w-5 h-5 text-muted-foreground transition-transform', activeFaq === index && 'rotate-180')} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                   </summary>
                   <div className="px-5 pb-5 text-muted-foreground animate-slide-down">
                     <p>{faq.answer}</p>
@@ -496,3 +496,4 @@ export default function ContactPage() {
     </div>
   )
 }
+

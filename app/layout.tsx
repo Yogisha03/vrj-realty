@@ -6,37 +6,40 @@ import { Footer } from '@/app/components/Footer'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: 'VRJ Realty - Your Trusted Real Estate Partner',
-    template: '%s | VRJ Realty',
+    default: 'VRJ Developers and Interiors - Your Trusted Real Estate Partner',
+    template: '%s | VRJ Developers and Interiors',
   },
-  description: 'Find your dream home with VRJ Realty. Browse properties for sale and rent in Bengaluru and Chikkamagaluru. Expert agents, verified listings, and personalized service.',
-  keywords: ['real estate', 'property', 'buy', 'rent', 'Bengaluru', 'Chikkamagaluru', 'VRJ Realty', 'homes', 'apartments', 'villas'],
-  authors: [{ name: 'VRJ Realty' }],
-  creator: 'VRJ Realty',
-  publisher: 'VRJ Realty',
+  description: 'Find your dream home with VRJ Developers and Interiors. Browse properties for sale and rent in Bengaluru and Chikkamagaluru. Expert agents, verified listings, and personalized service.',
+  keywords: ['real estate', 'property', 'buy', 'rent', 'Bengaluru', 'Chikkamagaluru', 'VRJ Developers and Interiors', 'homes', 'apartments', 'villas'],
+  authors: [{ name: 'VRJ Developers and Interiors' }],
+  creator: 'VRJ Developers and Interiors',
+  publisher: 'VRJ Developers and Interiors',
   robots: 'index, follow',
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://vrjrealty.com',
-    siteName: 'VRJ Realty',
-    title: 'VRJ Realty - Your Trusted Real Estate Partner',
-    description: 'Find your dream home with VRJ Realty. Browse properties for sale and rent in Bengaluru and Chikkamagaluru.',
+    url: siteUrl,
+    siteName: 'VRJ Developers and Interiors',
+    title: 'VRJ Developers and Interiors - Your Trusted Real Estate Partner',
+    description: 'Find your dream home with VRJ Developers and Interiors. Browse properties for sale and rent in Bengaluru and Chikkamagaluru.',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'VRJ Realty',
+        alt: 'VRJ Developers and Interiors',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VRJ Realty - Your Trusted Real Estate Partner',
-    description: 'Find your dream home with VRJ Realty.',
+    title: 'VRJ Developers and Interiors - Your Trusted Real Estate Partner',
+    description: 'Find your dream home with VRJ Developers and Interiors.',
     images: ['/og-image.jpg'],
   },
   verification: {
@@ -76,3 +79,4 @@ export default function RootLayout({
     </html>
   )
 }
+

@@ -1,6 +1,6 @@
 import { createClient } from 'next-sanity'
 import imageUrlBuilder from '@sanity/image-url'
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
+import type { SanityImageSource } from '@sanity/image-url'
 
 export const sanityClient = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -12,8 +12,62 @@ export const sanityClient = createClient({
 
 const builder = imageUrlBuilder(sanityClient)
 
+function createSafeImageBuilder() {
+  return {
+    image: (source: SanityImageSource) => {
+      try {
+        const img = builder.image(source)
+        return {
+          width: (w: number) => ({
+            height: (h: number) => ({
+              url: () => {
+                try {
+                  return img.width(w).height(h).url()
+                } catch {
+                  return '/placeholder.svg'
+                }
+              }
+            }),
+            url: () => {
+              try {
+                return img.width(w).url()
+              } catch {
+                return '/placeholder.svg'
+              }
+            }
+          }),
+          height: (h: number) => ({
+            url: () => {
+              try {
+                return img.height(h).url()
+              } catch {
+                return '/placeholder.svg'
+              }
+            }
+          }),
+          url: () => {
+            try {
+              return img.url()
+            } catch {
+              return '/placeholder.svg'
+            }
+          }
+        }
+      } catch {
+        return {
+          width: () => ({ height: () => ({ url: () => '/placeholder.svg' }), url: () => '/placeholder.svg' }),
+          height: () => ({ url: () => '/placeholder.svg' }),
+          url: () => '/placeholder.svg'
+        }
+      }
+    }
+  }
+}
+
+const safeBuilder = createSafeImageBuilder()
+
 export function urlFor(source: SanityImageSource) {
-  return builder.image(source)
+  return safeBuilder.image(source)
 }
 
 export async function getProperties(params?: {
@@ -229,3 +283,4 @@ export async function getPropertyCount(filters?: Parameters<typeof getProperties
   const query = `count(*[${filterParts.join(' && ')}])`
   return sanityClient.fetch(query)
 }
+

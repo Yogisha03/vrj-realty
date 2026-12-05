@@ -1,11 +1,13 @@
 import { Metadata } from 'next'
 import { HeroTagline } from '@/app/components/Tagline'
-import { PropertyCard } from '@/app/components/PropertyCard'
+import PropertyCard from '@/app/components/PropertyCard'
 import { BusinessCard } from '@/app/components/BusinessCard'
-import { getFeaturedProperties, getNewArrivals, getCategories, getOffers } from '@/lib/sanity'
-import { generateWebsiteMetadata } from '@/lib/seo'
+import { Interior } from '@/app/components/Interior'
+import { getFeaturedProperties, getNewArrivals, getCategories, getOffers } from '@/app/lib/sanity'
+import { generateWebsiteMetadata } from '@/app/lib/seo'
 import Link from 'next/link'
 import { ArrowRight, Building, Home, Star, Tag, MapPin, TrendingUp, Award, Shield, Users } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = generateWebsiteMetadata()
 
@@ -15,16 +17,17 @@ const mockFeaturedProperties = [
     title: 'Luxury Villa in Whitefield',
     slug: { current: 'luxury-villa-whitefield' },
     price: 25000000,
+    priceTag: 'Starting from 1.5 Cr',
     priceType: 'sale' as const,
     propertyType: 'villa' as const,
     location: { city: 'Bengaluru', state: 'Karnataka', address: 'Whitefield' },
     features: { bedrooms: 4, bathrooms: 3, area: 3500, parking: 2 },
-    images: [{ _type: 'image', asset: { _ref: 'image-1' } }],
+    images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80'],
     status: 'available' as const,
     featured: true,
     newArrival: false,
     publishedAt: new Date().toISOString(),
-    agent: { name: 'Rajesh Kumar', slug: { current: 'rajesh-kumar' }, photo: { _type: 'image', asset: { _ref: 'agent-1' } }, title: 'Senior Agent' },
+    agent: { name: 'Rajesh Kumar', slug: { current: 'rajesh-kumar' }, photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80', title: 'Senior Agent' },
     category: { name: 'Luxury', slug: { current: 'luxury' } },
   },
   {
@@ -32,34 +35,36 @@ const mockFeaturedProperties = [
     title: 'Modern Apartment in Koramangala',
     slug: { current: 'modern-apartment-koramangala' },
     price: 8500000,
+    priceTag: 'Starting from 85 L',
     priceType: 'sale' as const,
     propertyType: 'apartment' as const,
     location: { city: 'Bengaluru', state: 'Karnataka', address: 'Koramangala' },
     features: { bedrooms: 3, bathrooms: 2, area: 1800, parking: 1 },
-    images: [{ _type: 'image', asset: { _ref: 'image-2' } }],
+    images: ['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80'],
     status: 'available' as const,
     featured: true,
     newArrival: true,
     publishedAt: new Date().toISOString(),
-    agent: { name: 'Priya Sharma', slug: { current: 'priya-sharma' }, photo: { _type: 'image', asset: { _ref: 'agent-2' } }, title: 'Property Consultant' },
+    agent: { name: 'Priya Sharma', slug: { current: 'priya-sharma' }, photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80', title: 'Property Consultant' },
     category: { name: 'Residential', slug: { current: 'residential' } },
   },
   {
     _id: '3',
-    title: 'Commercial Space in MG Road',
-    slug: { current: 'commercial-space-mg-road' },
-    price: 150000,
-    priceType: 'rent' as const,
-    propertyType: 'commercial' as const,
-    location: { city: 'Bengaluru', state: 'Karnataka', address: 'MG Road' },
-    features: { bedrooms: 0, bathrooms: 2, area: 2000, parking: 5 },
-    images: [{ _type: 'image', asset: { _ref: 'image-3' } }],
+    title: 'Premium Plot in Whitefield',
+    slug: { current: 'premium-plot-whitefield' },
+    price: 12000000,
+    priceTag: 'Starting from 1.2 Cr',
+    priceType: 'sale' as const,
+    propertyType: 'land' as const,
+    location: { city: 'Bengaluru', state: 'Karnataka', address: 'Whitefield' },
+    features: { bedrooms: 0, bathrooms: 0, area: 2400, parking: 0 },
+    images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80'],
     status: 'available' as const,
-    featured: false,
-    newArrival: true,
+    featured: true,
+    newArrival: false,
     publishedAt: new Date().toISOString(),
-    agent: { name: 'Amit Patel', slug: { current: 'amit-patel' }, photo: { _type: 'image', asset: { _ref: 'agent-3' } }, title: 'Commercial Specialist' },
-    category: { name: 'Commercial', slug: { current: 'commercial' } },
+    agent: { name: 'Kiran Shetty', slug: { current: 'kiran-shetty' }, photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80', title: 'Land Specialist' },
+    category: { name: 'Land', slug: { current: 'land' } },
   },
 ]
 
@@ -69,16 +74,17 @@ const mockNewArrivals = [
     title: 'Spacious 3BHK in Indiranagar',
     slug: { current: 'spacious-3bhk-indiranagar' },
     price: 12000000,
+    priceTag: 'Starting from 1.2 Cr',
     priceType: 'sale' as const,
     propertyType: 'apartment' as const,
     location: { city: 'Bengaluru', state: 'Karnataka', address: 'Indiranagar' },
     features: { bedrooms: 3, bathrooms: 2, area: 2200, parking: 1 },
-    images: [{ _type: 'image', asset: { _ref: 'image-4' } }],
+    images: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80'],
     status: 'available' as const,
     featured: false,
     newArrival: true,
     publishedAt: new Date().toISOString(),
-    agent: { name: 'Sunita Reddy', slug: { current: 'sunita-reddy' }, photo: { _type: 'image', asset: { _ref: 'agent-4' } }, title: 'Residential Expert' },
+    agent: { name: 'Sunita Reddy', slug: { current: 'sunita-reddy' }, photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80', title: 'Residential Expert' },
     category: { name: 'Residential', slug: { current: 'residential' } },
   },
   {
@@ -86,16 +92,17 @@ const mockNewArrivals = [
     title: 'Premium Plot in Chikkamagaluru',
     slug: { current: 'premium-plot-chikkamagaluru' },
     price: 4500000,
+    priceTag: 'Starting from 45 L',
     priceType: 'sale' as const,
     propertyType: 'land' as const,
     location: { city: 'Chikkamagaluru', state: 'Karnataka', address: 'Malleswaram' },
     features: { bedrooms: 0, bathrooms: 0, area: 5000, parking: 0 },
-    images: [{ _type: 'image', asset: { _ref: 'image-5' } }],
+    images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80'],
     status: 'available' as const,
     featured: true,
     newArrival: true,
     publishedAt: new Date().toISOString(),
-    agent: { name: 'Kiran Shetty', slug: { current: 'kiran-shetty' }, photo: { _type: 'image', asset: { _ref: 'agent-5' } }, title: 'Land Specialist' },
+    agent: { name: 'Kiran Shetty', slug: { current: 'kiran-shetty' }, photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80', title: 'Land Specialist' },
     category: { name: 'Land', slug: { current: 'land' } },
   },
   {
@@ -103,16 +110,17 @@ const mockNewArrivals = [
     title: 'Elegant Villa in Electronic City',
     slug: { current: 'elegant-villa-electronic-city' },
     price: 18000000,
+    priceTag: 'Starting from 1.8 Cr',
     priceType: 'sale' as const,
     propertyType: 'villa' as const,
     location: { city: 'Bengaluru', state: 'Karnataka', address: 'Electronic City' },
     features: { bedrooms: 4, bathrooms: 3, area: 3200, parking: 2 },
-    images: [{ _type: 'image', asset: { _ref: 'image-6' } }],
+    images: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80'],
     status: 'available' as const,
     featured: false,
     newArrival: true,
     publishedAt: new Date().toISOString(),
-    agent: { name: 'Deepak Jain', slug: { current: 'deepak-jain' }, photo: { _type: 'image', asset: { _ref: 'agent-6' } }, title: 'Villa Specialist' },
+    agent: { name: 'Deepak Jain', slug: { current: 'deepak-jain' }, photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80', title: 'Villa Specialist' },
     category: { name: 'Luxury', slug: { current: 'luxury' } },
   },
 ]
@@ -125,17 +133,28 @@ const mockCategories = [
   { _id: '5', name: 'Luxury', slug: { current: 'luxury' }, icon: 'crown', count: 12 },
 ]
 
-const mockOffers = [
+const mockOffers: Array<{
+  _id: string
+  title: string
+  slug: { current: string }
+  description: string
+  discountType: 'percentage' | 'fixed' | 'service' | 'financing'
+  discountValue: number
+  validUntil: string
+  badgeText: string
+  badgeColor: 'red' | 'blue' | 'green' | 'orange' | 'purple'
+  bannerImage: { _type: string; asset: { _ref: string } }
+}> = [
   {
     _id: '1',
     title: 'Festival Season Offer',
     slug: { current: 'festival-season-offer' },
     description: 'Get up to 5% discount on property booking during festival season',
-    discountType: 'percentage' as const,
+    discountType: 'percentage',
     discountValue: 5,
     validUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
     badgeText: 'Limited Time',
-    badgeColor: 'red' as const,
+    badgeColor: 'red',
     bannerImage: { _type: 'image', asset: { _ref: 'offer-1' } },
   },
   {
@@ -143,11 +162,11 @@ const mockOffers = [
     title: 'First Time Buyer Special',
     slug: { current: 'first-time-buyer-special' },
     description: 'Free legal consultation and documentation support for first-time home buyers',
-    discountType: 'service' as const,
+    discountType: 'service',
     discountValue: 0,
     validUntil: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString(),
     badgeText: 'Exclusive',
-    badgeColor: 'blue' as const,
+    badgeColor: 'blue',
     bannerImage: { _type: 'image', asset: { _ref: 'offer-2' } },
   },
 ]
@@ -187,8 +206,8 @@ export default function HomePage() {
               Find Your Perfect{' '}
               <span className="bg-gradient-to-r from-primary via-pink-500 to-rose-500 bg-clip-text text-transparent">
                 Dream Home
-              </span>
-              with VRJ Realty
+              </span>{' '}
+              with VRJ Developers and Interiors
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '200ms' }}>
@@ -237,20 +256,22 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-t from-white/50 via-transparent to-transparent dark:from-gray-900/50" />
             <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                { label: 'Buy', href: '/properties?priceType=sale', icon: Home, color: 'from-blue-500 to-blue-600', count: '200+ Properties' },
-                { label: 'Rent', href: '/properties?priceType=rent', icon: Building, color: 'from-emerald-500 to-emerald-600', count: '150+ Properties' },
-                { label: 'Invest', href: '/properties?category=commercial', icon: TrendingUp, color: 'from-amber-500 to-orange-500', count: 'High ROI Options' },
-              ].map((item, index) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="relative group p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br" style={{ background: item.color }} opacity={0} group-hover:opacity-100 transition-opacity duration-300 />
-                  <div className="relative z-10">
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br" style={{ background: item.color }} className="flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                      <item.icon className="w-7 h-7 text-white" />
-                    </div>
+                { label: 'Buy', href: '/properties?priceType=sale', icon: Home, gradientClass: 'from-blue-500 to-blue-600', count: '200+ Properties' },
+                { label: 'Rent', href: '/properties?priceType=rent', icon: Building, gradientClass: 'from-emerald-500 to-emerald-600', count: '150+ Properties' },
+                { label: 'Invest', href: '/properties?category=commercial', icon: TrendingUp, gradientClass: 'from-amber-500 to-orange-500', count: 'High ROI Options' },
+              ].map((item, index) => {
+                const Icon = item.icon
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="relative group p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 overflow-hidden"
+                  >
+                    <div className={cn('absolute inset-0 bg-gradient-to-br', item.gradientClass, 'opacity-0 group-hover:opacity-100 transition-opacity duration-300')} />
+                    <div className="relative z-10">
+                      <div className={cn('w-14 h-14 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform', item.gradientClass)}>
+                        <Icon className="w-7 h-7 text-white" />
+                      </div>
                     <h3 className="text-2xl font-bold text-foreground group-hover:text-white transition-colors">{item.label}</h3>
                     <p className="text-muted-foreground group-hover:text-white/80 transition-colors mt-1">{item.count}</p>
                     <div className="mt-4 flex items-center gap-2 text-primary group-hover:text-white transition-colors">
@@ -259,7 +280,8 @@ export default function HomePage() {
                     </div>
                   </div>
                 </Link>
-              ))}
+              )
+            })}
             </div>
           </div>
         </div>
@@ -270,27 +292,33 @@ export default function HomePage() {
       <section className="py-20 lg:py-28 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-            {stats.map((stat, index) => (
-              <div key={stat.label} className="text-center p-6 bg-background rounded-2xl border border-border hover:border-primary/50 hover:shadow-lg transition-all">
-                <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <stat.icon className="w-7 h-7 text-primary" />
+            {stats.map((stat, index) => {
+              const StatIcon = stat.icon
+              return (
+                <div key={stat.label} className="text-center p-6 bg-background rounded-2xl border border-border hover:border-primary/50 hover:shadow-lg transition-all">
+                  <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <StatIcon className="w-7 h-7 text-primary" />
+                  </div>
+                  <div className="text-3xl sm:text-4xl font-bold text-foreground">{stat.value}</div>
+                  <div className="text-muted-foreground mt-1">{stat.label}</div>
                 </div>
-                <div className="text-3xl sm:text-4xl font-bold text-foreground">{stat.value}</div>
-                <div className="text-muted-foreground mt-1">{stat.label}</div>
-              </div>
-            ))}
+              )
+            })}
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <div key={feature.title} className="p-6 bg-background rounded-2xl border border-border hover:border-primary/50 hover:shadow-lg transition-all">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                  <feature.icon className="w-6 h-6 text-primary" />
+            {features.map((feature, index) => {
+              const FeatureIcon = feature.icon
+              return (
+                <div key={feature.title} className="p-6 bg-background rounded-2xl border border-border hover:border-primary/50 hover:shadow-lg transition-all">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                    <FeatureIcon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">{feature.title}</h3>
+                  <p className="text-muted-foreground text-sm">{feature.description}</p>
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground text-sm">{feature.description}</p>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -313,7 +341,23 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {mockFeaturedProperties.map((property) => (
-              <PropertyCard key={property._id} property={property} variant="featured" />
+              <PropertyCard
+                key={property._id}
+                id={property._id}
+                title={property.title}
+                location={`${property.location.address}, ${property.location.city}`}
+                price={property.price}
+                bedrooms={property.features.bedrooms}
+                bathrooms={property.features.bathrooms}
+                area={property.features.area}
+                propertyType={property.propertyType}
+                images={property.images}
+                agent={undefined}
+                listedDate={property.publishedAt}
+                featured={property.featured}
+                variant="default"
+                hidePrice={true}
+              />
             ))}
           </div>
 
@@ -347,7 +391,23 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {mockNewArrivals.map((property) => (
-              <PropertyCard key={property._id} property={property} variant="default" />
+              <PropertyCard
+                key={property._id}
+                id={property._id}
+                title={property.title}
+                location={`${property.location.address}, ${property.location.city}`}
+                price={property.price}
+                bedrooms={property.features.bedrooms}
+                bathrooms={property.features.bathrooms}
+                area={property.features.area}
+                propertyType={property.propertyType}
+                images={property.images}
+                agent={undefined}
+                listedDate={property.publishedAt}
+                featured={property.featured}
+                variant="default"
+                hidePrice={true}
+              />
             ))}
           </div>
         </div>
@@ -431,12 +491,14 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Interior variant="section" />
+
       <section className="py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-                Why Choose VRJ Realty?
+                Why Choose VRJ Developers and Interiors?
               </h2>
               <p className="text-lg text-muted-foreground mb-8">
                 With over 15 years of experience in Bengaluru and Chikkamagaluru real estate market, 
@@ -453,7 +515,7 @@ export default function HomePage() {
                 ].map((benefit, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
-                      <svg className="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></path></svg>
+                      <svg className="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
                     </div>
                     <span className="text-foreground">{benefit}</span>
                   </div>
@@ -494,3 +556,4 @@ export default function HomePage() {
     </main>
   )
 }
+

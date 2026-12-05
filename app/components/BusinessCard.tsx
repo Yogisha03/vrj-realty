@@ -1,7 +1,7 @@
 'use client'
 
 import { MapPin, Phone, Mail, Globe, Building2, Award, Star } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/app/lib/utils'
 
 const companyEmail = process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'yogishbr@gmail.com'
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_AGENT_PHONE || '+918748899872'
@@ -49,7 +49,7 @@ export function BusinessCard({ variant = 'elegant', className, printable = false
               <Building2 className="w-7 h-7 text-white" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-xl font-bold text-foreground tracking-tight">VRJ Realty</h2>
+              <h2 className="text-xl font-bold text-foreground tracking-tight">VRJ Developers and Interiors</h2>
               <p className="text-sm text-muted-foreground font-medium">Construction & Developers</p>
               <p className="text-xs font-medium bg-gradient-to-r from-primary via-pink-500 to-rose-500 bg-clip-text text-transparent tracking-wider mt-1">
                 Your dream is our Goal
@@ -138,7 +138,7 @@ export function BusinessCard({ variant = 'elegant', className, printable = false
 
       {printable && (
         <div className="hidden print:block fixed bottom-0 left-0 right-0 text-center text-xs text-gray-400 py-2">
-          VRJ Realty • Bengaluru • Chikkamagaluru • {whatsappNumber} • {companyEmail}
+          VRJ Developers and Interiors • Bengaluru • Chikkamagaluru • {whatsappNumber} • {companyEmail}
         </div>
       )}
     </div>
@@ -173,3 +173,4 @@ export function PrintableBusinessCard() {
     </div>
   )
 }
+

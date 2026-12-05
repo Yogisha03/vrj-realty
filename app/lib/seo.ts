@@ -2,9 +2,9 @@ import { Metadata } from 'next'
 import type { Property, Agent } from '@/app/types'
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-const companyName = 'VRJ Realty'
+const companyName = 'VRJ Developers and Interiors'
 const companyTagline = 'Your dream is our Goal'
-const defaultDescription = 'Find your dream home with VRJ Realty. Browse properties for sale and rent in Bengaluru and Chikkamagaluru. Expert agents, verified listings, and personalized service.'
+const defaultDescription = 'Find your dream home with VRJ Developers and Interiors. Browse properties for sale and rent in Bengaluru and Chikkamagaluru. Expert agents, verified listings, and personalized service.'
 const defaultImage = '/og-image.jpg'
 const twitterHandle = '@vrjrealty'
 
@@ -25,7 +25,7 @@ export function generateWebsiteMetadata(overrides?: Partial<Metadata>): Metadata
       template: `%s | ${companyName}`,
     },
     description: defaultDescription,
-    keywords: ['real estate', 'property', 'buy', 'rent', 'Bengaluru', 'Chikkamagaluru', 'VRJ Realty', 'homes', 'apartments', 'villas', 'commercial property', 'land'],
+    keywords: ['real estate', 'property', 'buy', 'rent', 'Bengaluru', 'Chikkamagaluru', 'VRJ Developers and Interiors', 'homes', 'apartments', 'villas', 'commercial property', 'land'],
     authors: [{ name: companyName }],
     creator: companyName,
     publisher: companyName,
@@ -177,12 +177,6 @@ export function generateAgentMetadata(agent: Agent): Metadata {
       title,
       description,
       images: [{ url: image, width: 400, height: 400, alt: agent.name }],
-      profile: {
-        firstName: agent.name.split(' ')[0],
-        lastName: agent.name.split(' ').slice(1).join(' '),
-        username: agent.slug.current,
-        gender: 'unknown',
-      },
     },
     twitter: {
       card: 'summary_large_image',
@@ -329,10 +323,10 @@ export const propertySchema = (property: Property) => ({
   } : undefined,
   numberOfBathroomsTotal: property.features?.bathrooms,
   yearBuilt: property.features?.yearBuilt,
-  petsAllowed: property.amenities?.includes('Pet Friendly'),
+  petsAllowed: Array.isArray(property.amenities) && property.amenities.some(a => typeof a === 'string' ? a.includes('Pet Friendly') : a.name.includes('Pet Friendly')),
   amenityFeature: property.amenities?.map((amenity) => ({
     '@type': 'LocationFeatureSpecification',
-    name: amenity,
+    name: typeof amenity === 'string' ? amenity : amenity.name,
     value: true,
   })),
   datePosted: property.publishedAt,
@@ -421,3 +415,4 @@ export const organizationSchema = () => ({
   ],
   priceRange: '₹₹',
 })
+

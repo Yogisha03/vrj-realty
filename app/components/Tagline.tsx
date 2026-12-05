@@ -1,7 +1,7 @@
 'use client'
 
 import { Heart, Sparkles, Target, Home, Star } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/app/lib/utils'
 
 interface TaglineProps {
   variant?: 'hero' | 'inline' | 'card' | 'minimal' | 'animated'
@@ -126,3 +126,4 @@ export function SectionTagline() {
     </div>
   )
 }
+

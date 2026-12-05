@@ -1,4 +1,4 @@
-# VRJ Realty - Robots.txt
+# VRJ Developers and Interiors - Robots.txt
 User-agent: *
 Allow: /
 

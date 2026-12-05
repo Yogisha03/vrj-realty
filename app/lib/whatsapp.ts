@@ -14,7 +14,7 @@ export function generateWhatsAppLink(data: WhatsAppMessageData): string {
   const cleanPhone = agentPhone.replace(/\D/g, '')
 
   const text = encodeURIComponent(
-    `🏠 *New Inquiry from VRJ Realty Website*\n\n` +
+    `🏠 *New Inquiry from VRJ Developers and Interiors Website*\n\n` +
     `👤 *Name:* ${data.userName}\n` +
     `📞 *Phone:* ${data.userPhone}\n` +
     `${data.userEmail ? `📧 *Email:* ${data.userEmail}\n` : ''}` +
@@ -67,7 +67,7 @@ export async function sendWhatsAppNotification(data: WhatsAppMessageData): Promi
 }
 
 export const INQUIRY_RESPONSES = {
-  greeting: `👋 Hello! Welcome to VRJ Realty. I'm your virtual assistant. How can I help you today?
+  greeting: `👋 Hello! Welcome to VRJ Developers and Interiors. I'm your virtual assistant. How can I help you today?
 
 You can ask me about:
 🏠 Property listings (buy/rent)
@@ -117,7 +117,7 @@ Could you please share:
 
 Our agent will contact you directly on WhatsApp shortly!`,
 
-  thanks: `Thank you for contacting VRJ Realty! 🏠
+  thanks: `Thank you for contacting VRJ Developers and Interiors! 🏠
 
 Our agent has been notified and will reach out to you on WhatsApp shortly at the number you provided.
 
@@ -149,3 +149,4 @@ export function getBotResponse(userMessage: string, context?: { inquiryType?: st
 
   return INQUIRY_RESPONSES.fallback
 }
+

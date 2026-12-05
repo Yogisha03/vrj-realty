@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { createSupabaseClient } from '@/lib/supabase'
-import { User, Heart, Calendar, Building, Settings, LogOut, Bell, Star, ArrowRight, Plus, Filter, Search } from 'lucide-react'
+import { createSupabaseClient } from '@/app/lib/supabase/client'
+import { User, Heart, Calendar, Building, Settings, LogOut, Bell, Star, ArrowRight, Plus, Filter, Search, Home, MessageSquare } from 'lucide-react'
 import Link from 'next/link'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
-import { PropertyCard } from '@/app/components/PropertyCard'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
+import PropertyCard from '@/app/components/PropertyCard'
 
 const mockFavorites = [
   {
@@ -152,13 +152,13 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <nav className="space-y-1">
-                  {[
+                  {([
                     { id: 'overview', label: 'Overview', icon: Home },
                     { id: 'favorites', label: 'Favorites', icon: Heart },
                     { id: 'bookings', label: 'My Bookings', icon: Calendar },
                     { id: 'inquiries', label: 'Inquiries', icon: MessageSquare },
                     { id: 'settings', label: 'Settings', icon: Settings },
-                  ].map((item) => (
+                  ] as const).map((item) => (
                     <button
                       key={item.id}
                       onClick={() => setActiveTab(item.id)}
@@ -214,7 +214,27 @@ export default function DashboardPage() {
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {mockFavorites.map((property) => (
-                        <PropertyCard key={property._id} property={property} variant="compact" />
+                        <PropertyCard
+                          key={property._id}
+                          id={property._id}
+                          title={property.title}
+                          location={`${property.location.address}, ${property.location.city}`}
+                          price={property.price}
+                          bedrooms={property.features.bedrooms}
+                          bathrooms={property.features.bathrooms}
+                          area={property.features.area}
+                          propertyType={property.propertyType}
+                          images={property.images.map(img => img.asset._ref)}
+                          agent={{
+                            name: property.agent.name,
+                            photo: property.agent.photo.asset._ref,
+                            phone: '+91 98765 43210',
+                            email: 'agent@vrjrealty.com'
+                          }}
+                          listedDate={property.publishedAt}
+                          featured={property.featured}
+                          variant="compact"
+                        />
                       ))}
                     </div>
                     <div className="mt-4 text-center">
@@ -296,7 +316,27 @@ export default function DashboardPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {mockFavorites.map((property) => (
-                    <PropertyCard key={property._id} property={property} variant="default" />
+                    <PropertyCard
+                      key={property._id}
+                      id={property._id}
+                      title={property.title}
+                      location={`${property.location.address}, ${property.location.city}`}
+                      price={property.price}
+                      bedrooms={property.features.bedrooms}
+                      bathrooms={property.features.bathrooms}
+                      area={property.features.area}
+                      propertyType={property.propertyType}
+                      images={property.images.map(img => img.asset._ref)}
+                      agent={{
+                        name: property.agent.name,
+                        photo: property.agent.photo.asset._ref,
+                        phone: '+91 98765 43210',
+                        email: 'agent@vrjrealty.com'
+                      }}
+                      listedDate={property.publishedAt}
+                      featured={property.featured}
+                      variant="default"
+                    />
                   ))}
                 </div>
               </div>
@@ -466,3 +506,4 @@ export default function DashboardPage() {
     </div>
   )
 }
+

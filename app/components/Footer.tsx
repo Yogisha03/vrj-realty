@@ -1,6 +1,9 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Building, MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Twitter, ArrowRight, Home, Star, Tag, User, Mail as MailIcon, Phone as PhoneIcon, MapPin as MapPinIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Building, MapPin, Phone, Mail, ArrowRight, Home, Star, Tag, User, Mail as MailIcon, Phone as PhoneIcon, MapPin as MapPinIcon, MessageSquare, Globe } from 'lucide-react'
+import { cn } from '@/app/lib/utils'
 
 const companyEmail = process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'yogishbr@gmail.com'
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_AGENT_PHONE || '+918748899872'
@@ -39,25 +42,37 @@ const footerLinks = {
 }
 
 const socialLinks = [
-  { name: 'Facebook', href: '#', icon: Facebook },
-  { name: 'Instagram', href: '#', icon: Instagram },
-  { name: 'LinkedIn', href: '#', icon: Linkedin },
-  { name: 'Twitter', href: '#', icon: Twitter },
+  { name: 'Facebook', href: '#', icon: (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  )},
+  { name: 'Instagram', href: '#', icon: (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+  )},
+  { name: 'LinkedIn', href: '#', icon: (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+  )},
+  { name: 'Twitter', href: '#', icon: (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+  )},
 ]
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const [currentYear, setCurrentYear] = useState(2025)
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear())
+  }, [])
 
   return (
     <footer className="bg-muted/30 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
           <div className="lg:col-span-2 space-y-6">
-            <Link href="/" className="flex items-center gap-2" aria-label="VRJ Realty Home">
+            <Link href="/" className="flex items-center gap-2" aria-label="VRJ Developers and Interiors Home">
               <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
                 <Building className="w-6 h-6 text-primary-foreground" />
               </div>
-              <span className="font-bold text-2xl text-foreground">VRJ Realty</span>
+              <span className="font-bold text-2xl text-foreground">VRJ Developers and Interiors</span>
             </Link>
             <p className="text-sm font-medium bg-gradient-to-r from-primary via-pink-500 to-rose-500 bg-clip-text text-transparent tracking-wider">
               Your dream is our Goal
@@ -200,7 +215,7 @@ export function Footer() {
                     )}
                     aria-label={social.name}
                   >
-                    <social.icon className="w-5 h-5" />
+                    {social.icon}
                   </a>
                 ))}
               </div>
@@ -231,7 +246,7 @@ export function Footer() {
         <div className="mt-10 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-muted-foreground text-sm">
-              © {currentYear} VRJ Realty. All rights reserved.
+              © {currentYear} VRJ Developers and Interiors. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
               <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
@@ -244,3 +259,4 @@ export function Footer() {
     </footer>
   )
 }
+

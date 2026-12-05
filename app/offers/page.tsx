@@ -7,8 +7,8 @@ import {
   Tag, Clock, ArrowRight, Check, Star, Home, Building, 
   MapPin, DollarSign, Percent, Gift, Sparkles, Shield
 } from 'lucide-react'
-import { cn, formatPrice } from '@/lib/utils'
-import { urlFor } from '@/lib/sanity'
+import { cn, formatPrice } from '@/app/lib/utils'
+import { urlFor } from '@/app/lib/sanity'
 import { Tagline } from '@/app/components/Tagline'
 
 const mockOffers = [
@@ -260,41 +260,28 @@ export default function OffersPage() {
                         <h3 className="text-2xl font-bold text-foreground mb-2">{offer.title}</h3>
                         <p className="text-muted-foreground mb-4">{offer.description}</p>
 
-                        <div className="flex flex-wrap items-center gap-4 mb-4">
-                          <div className={cn(
-                            'inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold',
-                            offer.discountType === 'percentage' && 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-                            offer.discountType === 'fixed' && 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-                            offer.discountType === 'service' && 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
-                            offer.discountType === 'financing' && 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
-                          )}>
-                            {offer.discountType === 'percentage' && (
-                              <>
-                                <Percent className="w-5 h-5" />
-                                <span>{offer.discountValue}% OFF</span>
-                              </>
-                            )}
-                            {offer.discountType === 'fixed' && (
-                              <>
-                                <DollarSign className="w-5 h-5" />
-                                <span>₹{offer.discountValue.toLocaleString()} OFF</span>
-                              </>
-                            )}
-                            {offer.discountType === 'service' && (
-                              <>
-                                <Gift className="w-5 h-5" />
-                                <span>FREE Services</span>
-                              </>
-                            )}
-                            {offer.discountType === 'financing' && (
-                              <>
-                                <Sparkles className="w-5 h-5" />
-                                <span>Special Financing</span>
-                              </>
-                            )}
-                          </div>
+                          <div className="flex flex-wrap items-center gap-4 mb-4">
+                            {(() => {
+                              const discountConfigs: Record<'percentage' | 'fixed' | 'service' | 'financing', { bg: string; icon: any; label: string }> = {
+                                percentage: { bg: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400', icon: Percent, label: `${offer.discountValue}% OFF` },
+                                fixed: { bg: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400', icon: DollarSign, label: `₹{offer.discountValue.toLocaleString()} OFF` },
+                                service: { bg: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400', icon: Gift, label: 'FREE Services' },
+                                financing: { bg: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400', icon: Sparkles, label: 'Special Financing' },
+                              }
+                              const dt = offer.discountType
+                              const config = discountConfigs[dt]
+                              return (
+                                <div className={cn(
+                                  'inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold',
+                                  config.bg,
+                                )}>
+                                  <config.icon className="w-5 h-5" />
+                                  <span>{config.label}</span>
+                                </div>
+                              )
+                            })()}
 
-                          <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                           <div className="flex items-center gap-1 text-sm text-muted-foreground">
                             <Clock className="w-4 h-4" />
                             <span>Ends {new Date(offer.validUntil).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}</span>
                           </div>
@@ -372,3 +359,4 @@ export default function OffersPage() {
     </div>
   )
 }
+

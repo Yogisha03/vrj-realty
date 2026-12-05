@@ -1,8 +1,8 @@
 export interface SanityImage {
-  _type: 'image'
-  asset: {
+  _type?: string
+  asset?: {
     _ref: string
-    _type: 'reference'
+    _type?: string
   }
   alt?: string
   caption?: string
@@ -35,7 +35,7 @@ export interface Features {
 }
 
 export interface Agent {
-  _id: string
+  _id?: string
   name: string
   slug: { current: string }
   title?: string
@@ -64,7 +64,7 @@ export interface Agent {
 }
 
 export interface Category {
-  _id: string
+  _id?: string
   name: string
   slug: { current: string }
   description?: string
@@ -100,7 +100,7 @@ export interface Property {
   propertyType: 'apartment' | 'house' | 'villa' | 'commercial' | 'land'
   location?: Location
   features?: Features
-  amenities?: string[]
+  amenities?: string[] | { name: string; icon: any; description: string }[]
   images?: SanityImage[]
   videoUrl?: string
   virtualTourUrl?: string
@@ -175,3 +175,4 @@ export interface PaginatedResponse<T> {
   limit: number
   totalPages: number
 }
+
