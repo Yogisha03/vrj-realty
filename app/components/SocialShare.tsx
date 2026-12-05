@@ -6,7 +6,7 @@ import {
   Copy, Check, Mail, MessageSquare, 
   ExternalLink, Download
 } from 'lucide-react'
-import { cn } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
 
 interface SocialShareProps {
   url: string

@@ -3,10 +3,10 @@
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { createSupabaseClient } from '@/app/lib/supabase'
+import { createSupabaseClient } from '@/lib/supabase'
 import { Lock, Loader2, Check, AlertCircle, Eye, EyeOff } from 'lucide-react'
 import { Tagline } from '@/app/components/Tagline'
-import { cn } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
 
 export default function ResetPasswordPage() {
   const router = useRouter()

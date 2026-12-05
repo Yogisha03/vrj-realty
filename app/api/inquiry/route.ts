@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { sanityClient } from '@/app/lib/sanity'
-import { generateWhatsAppLink } from '@/app/lib/whatsapp'
+import { sanityClient } from '@/lib/sanity'
+import { generateWhatsAppLink } from '@/lib/whatsapp'
 
 export async function POST(request: NextRequest) {
   try {

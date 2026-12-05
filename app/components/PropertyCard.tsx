@@ -2,8 +2,8 @@
 
 import Image from 'next/image'
 import { Heart, MapPin, Bed, Bath, Square, Tag, ExternalLink, User } from 'lucide-react'
-import { cn, formatPrice, formatArea, getPropertyTypeLabel, getPriceTypeLabel, getStatusLabel, getStatusColor } from '@/app/lib/utils'
-import { urlFor } from '@/app/lib/sanity'
+import { cn, formatPrice, formatArea, getPropertyTypeLabel, getPriceTypeLabel, getStatusLabel, getStatusColor } from '@/lib/utils'
+import { urlFor } from '@/lib/sanity'
 import type { Property, SanityImage } from '@/app/types'
 import { useState } from 'react'
 

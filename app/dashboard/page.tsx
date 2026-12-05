@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { createSupabaseClient } from '@/app/lib/supabase'
+import { createSupabaseClient } from '@/lib/supabase'
 import { User, Heart, Calendar, Building, Settings, LogOut, Bell, Star, ArrowRight, Plus, Filter, Search } from 'lucide-react'
 import Link from 'next/link'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
 import { PropertyCard } from '@/app/components/PropertyCard'
 
 const mockFavorites = [

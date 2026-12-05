@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { createSupabaseClient } from '@/app/lib/supabase'
+import { createSupabaseClient } from '@/lib/supabase'
 import { Check, AlertCircle } from 'lucide-react'
 import { Tagline } from '@/app/components/Tagline'
-import { cn } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
 
 export default function AuthCallbackPage() {
   const router = useRouter()

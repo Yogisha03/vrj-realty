@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { Menu, X, Home, Building, Star, MapPin, Phone, Mail, User, Heart, LogIn, LogOut, LayoutDashboard, ShoppingBag } from 'lucide-react'
-import { cn } from '@/app/lib/utils'
-import { createSupabaseClient } from '@/app/lib/supabase'
+import { cn } from '@/lib/utils'
+import { createSupabaseClient } from '@/lib/supabase'
 import { Chatbot } from './Chatbot'
 
 const navigation = [

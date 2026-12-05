@@ -5,7 +5,7 @@ import { PropertyCard } from '@/app/components/PropertyCard'
 import { SearchFilter } from '@/app/components/SearchFilter'
 import { Tagline } from '@/app/components/Tagline'
 import { Filter, Grid, List, Loader2, MapPin, Building, Home, DollarSign, Bed, Bath, Square, X } from 'lucide-react'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
 import Link from 'next/link'
 import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 

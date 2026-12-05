@@ -1,7 +1,7 @@
 'use client'
 
 import { Heart, Sparkles, Target, Home, Star } from 'lucide-react'
-import { cn } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
 
 interface TaglineProps {
   variant?: 'hero' | 'inline' | 'card' | 'minimal' | 'animated'

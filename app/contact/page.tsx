@@ -7,7 +7,7 @@ import {
   MapPin as MapPinIcon, Phone as PhoneIcon, Mail as MailIcon
 } from 'lucide-react'
 import { Tagline } from '@/app/components/Tagline'
-import { cn } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
 
 const companyEmail = process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'yogishbr@gmail.com'
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_AGENT_PHONE || '+918748899872'

@@ -8,8 +8,8 @@ import {
   Calendar, Clock, MapPin, Phone, Mail, User, Home, Building, 
   Check, ArrowRight, AlertCircle, Info, Loader2, Star
 } from 'lucide-react'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
-import { urlFor } from '@/app/lib/sanity'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
+import { urlFor } from '@/lib/sanity'
 import { Tagline } from '@/app/components/Tagline'
 
 const bookingTypes = [

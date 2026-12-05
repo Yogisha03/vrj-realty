@@ -8,8 +8,8 @@ import {
   Award, Building, Home, Users, Check, ArrowRight,
   Filter, X, Search
 } from 'lucide-react'
-import { cn, formatPrice } from '@/app/lib/utils'
-import { urlFor } from '@/app/lib/sanity'
+import { cn, formatPrice } from '@/lib/utils'
+import { urlFor } from '@/lib/sanity'
 import { Tagline } from '@/app/components/Tagline'
 
 const mockAgents = [

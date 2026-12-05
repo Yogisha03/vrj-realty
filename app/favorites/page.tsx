@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { PropertyCard } from '@/app/components/PropertyCard'
 import { Tagline } from '@/app/components/Tagline'
 import { Heart, Trash2, Filter, X, Bell, Share2, ArrowRight, Check, Star, Clock } from 'lucide-react'
-import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
+import { cn, formatPrice, getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
 
 const mockFavorites = [
   {

@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { Search, Filter, X, SlidersHorizontal, ChevronDown, MapPin, Home, Building, DollarSign, Bed, Bath, Square, Tag } from 'lucide-react'
-import { cn } from '@/app/lib/utils'
-import { getPropertyTypeLabel, getPriceTypeLabel } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
+import { getPropertyTypeLabel, getPriceTypeLabel } from '@/lib/utils'
 
 interface SearchFilterProps {
   categories: { _id: string; name: string; slug: { current: string } }[]

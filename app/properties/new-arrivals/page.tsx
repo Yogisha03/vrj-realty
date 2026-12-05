@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { PropertyCard } from '@/app/components/PropertyCard'
 import { Tagline } from '@/app/components/Tagline'
 import { Sparkles, Calendar, Star, ArrowRight, Filter, X } from 'lucide-react'
-import { cn, formatPrice } from '@/app/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 
 const mockNewArrivals = [
   {

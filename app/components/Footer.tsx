@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Building, MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Twitter, ArrowRight, Home, Star, Tag, User, Mail as MailIcon, Phone as PhoneIcon, MapPin as MapPinIcon } from 'lucide-react'
-import { cn } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
 
 const companyEmail = process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'yogishbr@gmail.com'
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_AGENT_PHONE || '+918748899872'

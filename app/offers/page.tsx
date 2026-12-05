@@ -7,8 +7,8 @@ import {
   Tag, Clock, ArrowRight, Check, Star, Home, Building, 
   MapPin, DollarSign, Percent, Gift, Sparkles, Shield
 } from 'lucide-react'
-import { cn, formatPrice } from '@/app/lib/utils'
-import { urlFor } from '@/app/lib/sanity'
+import { cn, formatPrice } from '@/lib/utils'
+import { urlFor } from '@/lib/sanity'
 import { Tagline } from '@/app/components/Tagline'
 
 const mockOffers = [

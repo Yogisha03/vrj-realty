@@ -3,10 +3,10 @@
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { createSupabaseClient } from '@/app/lib/supabase'
+import { createSupabaseClient } from '@/lib/supabase'
 import { Mail, Lock, Eye, EyeOff, Loader2, Check, AlertCircle, Building, Home, Star, Shield, Users } from 'lucide-react'
 import { Tagline } from '@/app/components/Tagline'
-import { cn } from '@/app/lib/utils'
+import { cn } from '@/lib/utils'
 
 const authFeatures = [
   { icon: Shield, title: 'Secure Authentication', description: 'Enterprise-grade security with Supabase Auth' },
