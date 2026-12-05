@@ -2,19 +2,38 @@ import { createClient } from 'next-sanity'
 import imageUrlBuilder from '@sanity/image-url'
 import type { SanityImageSource } from '@sanity/image-url'
 
-export const sanityClient = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
-  apiVersion: '2024-01-01',
-  useCdn: process.env.NODE_ENV === 'production',
-  token: process.env.SANITY_API_READ_TOKEN,
-})
+function createSanityClient() {
+  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
+  const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
+  const token = process.env.SANITY_API_READ_TOKEN
 
-const builder = imageUrlBuilder(sanityClient)
+  if (!projectId) {
+    return null
+  }
+
+  return createClient({
+    projectId,
+    dataset,
+    apiVersion: '2024-01-01',
+    useCdn: process.env.NODE_ENV === 'production',
+    token,
+  })
+}
+
+export const sanityClient = createSanityClient()
+
+const builder = sanityClient ? imageUrlBuilder(sanityClient) : null
 
 function createSafeImageBuilder() {
   return {
     image: (source: SanityImageSource) => {
+      if (!builder) {
+        return {
+          width: () => ({ height: () => ({ url: () => '/placeholder.svg' }), url: () => '/placeholder.svg' }),
+          height: () => ({ url: () => '/placeholder.svg' }),
+          url: () => '/placeholder.svg'
+        }
+      }
       try {
         const img = builder.image(source)
         return {
@@ -134,6 +153,7 @@ export async function getProperties(params?: {
     "offer": offer->{title, discountType, discountValue, badgeText, badgeColor}
   }`
 
+  if (!sanityClient) return []
   return sanityClient.fetch(query)
 }
 
@@ -162,6 +182,7 @@ export async function getPropertyBySlug(slug: string) {
     "offer": offer->{title, description, discountType, discountValue, terms, validUntil, badgeText, badgeColor}
   }`
 
+  if (!sanityClient) return null
   return sanityClient.fetch(query, { slug })
 }
 
@@ -183,6 +204,7 @@ export async function getCategories() {
     image,
     "count": count(*[_type == "property" && references(^._id) && status == "available"])
   }`
+  if (!sanityClient) return []
   return sanityClient.fetch(query)
 }
 
@@ -209,6 +231,7 @@ export async function getAgents(params?: { featured?: boolean; limit?: number })
     featured
   }`
 
+  if (!sanityClient) return []
   return sanityClient.fetch(query)
 }
 
@@ -234,6 +257,7 @@ export async function getAgentBySlug(slug: string) {
     }
   }`
 
+  if (!sanityClient) return null
   return sanityClient.fetch(query, { slug })
 }
 
@@ -264,6 +288,7 @@ export async function getOffers(params?: { featured?: boolean; active?: boolean;
     "applicableProperties": applicableProperties[]->{_id, title, slug, price, images.0}
   }`
 
+  if (!sanityClient) return []
   return sanityClient.fetch(query)
 }
 
@@ -281,6 +306,7 @@ export async function getPropertyCount(filters?: Parameters<typeof getProperties
   if (filters?.newArrival) filterParts.push(`newArrival == true`)
 
   const query = `count(*[${filterParts.join(' && ')}])`
+  if (!sanityClient) return 0
   return sanityClient.fetch(query)
 }
 

@@ -29,6 +29,13 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (!sanityClient) {
+      return NextResponse.json(
+        { success: false, error: 'Service temporarily unavailable' },
+        { status: 503 }
+      )
+    }
+
     const inquiryDoc = {
       _type: 'inquiry',
       sessionId,
